@@ -1,0 +1,73 @@
+* ============================================================================
+* CircuitForge Pro - Control Loop (Feedback) Test Circuit
+* ============================================================================
+* Description: Type II compensated feedback loop for voltage regulation
+*   Op-amp based error amplifier with compensation network.
+*   Models a typical voltage mode control loop for SMPS.
+* Expected Results:
+*   - DC loop gain: > 60 dB (error amplifier gain)
+*   - Crossover frequency: ~10 kHz (where loop gain = 0 dB)
+*   - Phase margin: > 45 degrees (target: 60 degrees for stability)
+*   - Gain margin: > 10 dB
+*   - Closed-loop DC regulation: < 1% error
+*   - Step response: < 5% overshoot, settling < 200us
+* ============================================================================
+
+.include ../library/models/opamps/opamps.lib
+
+* Reference voltage
+Vref ref 0 DC 2.5
+
+* Plant model: simplified LC filter with parasitic ESR
+* Represents power stage transfer function Gvd(s)
+* Vin_plant = duty_cycle * Vin_dc (12V nominal)
+Vplant plant_in 0 DC 12 AC 1
+Rplant plant_in lc_in 0.1
+Lplant lc_in lc_out 47u
+Rlcr lc_in lc_out 0.05
+Cplant lc_out 0 220u
+Resr_p lc_out 0 0.02
+
+* Output voltage (regulated node)
+* Feedback divider: Vout=5V -> Vfb=2.5V
+Rfb_top lc_out fb 10K
+Rfb_bot fb 0 10K
+
+* Error amplifier (TL072 JFET op-amp)
+XU1 ref inv comp TL072
+
+* Compensation network (Type II)
+* Provides integrator + one zero + one pole
+* Zero: fz = 1/(2*pi*R2*C1) ~ 1.6 kHz
+* Pole: fp = 1/(2*pi*R2*C2) ~ 160 kHz
+Rcomp1 fb inv 10K
+Rcomp2 inv mid_comp 10K
+Ccomp1 mid_comp comp 10n
+Ccomp2 inv comp 100p
+
+* Inject AC perturbation for loop gain measurement
+* Break the loop at the feedback point
+Vac_inj fb_sense 0 AC 1
+Rinj fb fb_sense 0.001
+
+* --- Analysis Directives ---
+
+* AC analysis: loop gain measurement (1 Hz to 10 MHz)
+.ac dec 200 1 10MEG
+
+* Transient: step response (step load from 1A to 2A at t=500us)
+Iload lc_out 0 PWL(0 1 499u 1 500u 2 2m 2)
+.tran 1u 2m
+
+* Operating point
+.op
+
+* --- Measurements ---
+.meas AC loop_gain_dc FIND vdb(comp) AT=10
+.meas AC crossover_freq WHEN vdb(comp)=0
+.meas AC phase_margin FIND vp(comp) WHEN vdb(comp)=0
+.meas AC gain_margin FIND vdb(comp) WHEN vp(comp)=-180
+.meas TRAN overshoot_pct PARAM {100*(MAX(V(lc_out))-5)/5} FROM=500u TO=2m
+.meas TRAN settling_time TRIG AT=500u TARG V(lc_out) VAL=5.05 FALL=LAST
+
+.end

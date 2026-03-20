@@ -1,0 +1,48 @@
+* ============================================================================
+* CircuitForge Pro - Full-Bridge Rectifier Test Circuit
+* ============================================================================
+* Description: Full-wave bridge rectifier with capacitor filter
+* Expected Results:
+*   - Input: 12Vrms AC at 60Hz (Vpeak = 12*sqrt(2) = 16.97V)
+*   - DC output (no filter): Vdc_avg = 2*Vpeak/pi = 10.8V
+*   - DC output (with filter cap): Vdc ~ Vpeak - 2*Vf = 16.97 - 1.4 = 15.57V
+*   - Ripple voltage: Vripple = Iload/(f_ripple*C) = (15.57/1K)/(120*470u) ~ 0.28V
+*   - Ripple frequency: 2 * f_input = 120 Hz (full-wave)
+*   - Peak inverse voltage per diode: PIV = Vpeak = 16.97V
+* ============================================================================
+
+.include ../library/models/diodes/rectifier_diodes.lib
+
+* AC source: 12Vrms, 60Hz (Vpeak = 16.97V)
+Vac ac_p ac_n SIN(0 16.97 60)
+
+* Full-bridge rectifier using 1N4007 diodes
+* D1, D2: positive half cycle path
+* D3, D4: negative half cycle path
+D1 ac_p dc_p D_1N4007
+D2 ac_n dc_p D_1N4007
+D3 0 ac_p D_1N4007
+D4 0 ac_n D_1N4007
+
+* Filter capacitor
+Cfilter dc_p 0 470u IC=15
+
+* Load resistor (15.5V / 15.5mA ~ 1K)
+Rload dc_p 0 1K
+
+* --- Analysis Directives ---
+
+* Transient: 100ms (6 full cycles at 60Hz), observe startup and ripple
+.tran 10u 100m UIC
+
+* Operating point
+.op
+
+* --- Measurements ---
+.meas TRAN Vdc_avg AVG V(dc_p) FROM=50m TO=100m
+.meas TRAN Vdc_ripple PP V(dc_p) FROM=50m TO=100m
+.meas TRAN Vdc_max MAX V(dc_p) FROM=50m TO=100m
+.meas TRAN Vdc_min MIN V(dc_p) FROM=50m TO=100m
+.meas TRAN Iload_avg AVG I(Rload) FROM=50m TO=100m
+
+.end

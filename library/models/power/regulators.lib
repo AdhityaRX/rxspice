@@ -1,0 +1,226 @@
+* ============================================================================
+* CircuitForge Pro - Power Regulator Model Library
+* 20 voltage regulator behavioral models
+* ============================================================================
+* Simple behavioral models using VCVS and resistors
+* Pins: 1=input, 2=ground, 3=output
+* ============================================================================
+
+* --- 78xx Series Fixed Positive Regulators ---
+
+* LM7805 - 5V, 1A fixed positive regulator
+* Dropout ~2V, Line reg=3mV, Load reg=15mV
+.subckt LM7805 1 2 3
+Rin 1 2 500K
+Rq 1 2 10K
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.015
+C_out 3 2 10u
+R_limit 1 3 1.5
+.model D_clamp D (IS=1e-12 BV=5.0 IBV=1m)
+D1 2 3 D_clamp
+.ends LM7805
+
+* LM7806 - 6V fixed positive regulator
+.subckt LM7806 1 2 3
+Rin 1 2 500K
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.015
+.model D_clamp6 D (IS=1e-12 BV=6.0 IBV=1m)
+D1 2 3 D_clamp6
+.ends LM7806
+
+* LM7808 - 8V fixed positive regulator
+.subckt LM7808 1 2 3
+Rin 1 2 500K
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.015
+.model D_clamp8 D (IS=1e-12 BV=8.0 IBV=1m)
+D1 2 3 D_clamp8
+.ends LM7808
+
+* LM7809 - 9V fixed positive regulator
+.subckt LM7809 1 2 3
+Rin 1 2 500K
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.015
+.model D_clamp9 D (IS=1e-12 BV=9.0 IBV=1m)
+D1 2 3 D_clamp9
+.ends LM7809
+
+* LM7812 - 12V fixed positive regulator
+.subckt LM7812 1 2 3
+Rin 1 2 500K
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.015
+.model D_clamp12 D (IS=1e-12 BV=12.0 IBV=1m)
+D1 2 3 D_clamp12
+.ends LM7812
+
+* LM7815 - 15V fixed positive regulator
+.subckt LM7815 1 2 3
+Rin 1 2 500K
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.018
+.model D_clamp15 D (IS=1e-12 BV=15.0 IBV=1m)
+D1 2 3 D_clamp15
+.ends LM7815
+
+* LM7824 - 24V fixed positive regulator
+.subckt LM7824 1 2 3
+Rin 1 2 500K
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.02
+.model D_clamp24 D (IS=1e-12 BV=24.0 IBV=1m)
+D1 2 3 D_clamp24
+.ends LM7824
+
+* --- 79xx Series Fixed Negative Regulators ---
+
+* LM7905 - -5V fixed negative regulator
+.subckt LM7905 1 2 3
+Rin 1 2 500K
+E1 4 2 1 2 0
+V_ref 5 4 DC 0
+R_reg 3 5 0.015
+.model D_clampN5 D (IS=1e-12 BV=5.0 IBV=1m)
+D1 3 2 D_clampN5
+.ends LM7905
+
+* LM7912 - -12V fixed negative regulator
+.subckt LM7912 1 2 3
+Rin 1 2 500K
+E1 4 2 1 2 0
+V_ref 5 4 DC 0
+R_reg 3 5 0.015
+.model D_clampN12 D (IS=1e-12 BV=12.0 IBV=1m)
+D1 3 2 D_clampN12
+.ends LM7912
+
+* --- Adjustable Regulators ---
+
+* LM317 - Adjustable positive regulator (1.25V ref, 1.5A)
+* Vout = 1.25 * (1 + R2/R1) + Iadj*R2
+* Pins: 1=input, 2=adjust, 3=output
+.subckt LM317 1 2 3
+R_bias 1 2 100K
+E1 3 2 1 2 0
+R_ref 3 2 1
+V_ref 3 4 DC 1.25
+R_load 4 2 100K
+R_out 1 3 0.02
+.ends LM317
+
+* LM317L - Low power adjustable regulator (100mA)
+.subckt LM317L 1 2 3
+R_bias 1 2 200K
+E1 3 2 1 2 0
+R_ref 3 2 1
+V_ref 3 4 DC 1.25
+R_load 4 2 100K
+R_out 1 3 0.1
+.ends LM317L
+
+* LM337 - Adjustable negative regulator
+.subckt LM337 1 2 3
+R_bias 1 2 100K
+E1 3 2 1 2 0
+R_ref 2 3 1
+V_ref 4 3 DC 1.25
+R_load 2 4 100K
+R_out 3 1 0.02
+.ends LM337
+
+* --- Low Dropout (LDO) Regulators ---
+
+* LM1117-3.3 - 3.3V LDO, 800mA, dropout=1.2V
+.subckt LM1117_3V3 1 2 3
+Rin 1 2 200K
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.015
+.model D_ldo33 D (IS=1e-12 BV=3.3 IBV=1m)
+D1 2 3 D_ldo33
+.ends LM1117_3V3
+
+* LM1117-5.0 - 5V LDO, 800mA
+.subckt LM1117_5V0 1 2 3
+Rin 1 2 200K
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.015
+.model D_ldo50 D (IS=1e-12 BV=5.0 IBV=1m)
+D1 2 3 D_ldo50
+.ends LM1117_5V0
+
+* AMS1117-3.3 - 3.3V LDO, 1A, dropout=1.0V
+.subckt AMS1117_3V3 1 2 3
+Rin 1 2 150K
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.012
+.model D_ams33 D (IS=1e-12 BV=3.3 IBV=1m)
+D1 2 3 D_ams33
+.ends AMS1117_3V3
+
+* MCP1700-3.3 - Ultra low quiescent LDO (1.6uA Iq)
+.subckt MCP1700_3V3 1 2 3
+Rin 1 2 2e6
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.05
+.model D_mcp33 D (IS=1e-12 BV=3.3 IBV=1m)
+D1 2 3 D_mcp33
+.ends MCP1700_3V3
+
+* LP2985-3.3 - Micro-power LDO, 150mA
+.subckt LP2985_3V3 1 2 3
+Rin 1 2 1e6
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.08
+.model D_lp33 D (IS=1e-12 BV=3.3 IBV=1m)
+D1 2 3 D_lp33
+.ends LP2985_3V3
+
+* TPS7A4533 - Ultra low noise LDO, 3.3V, 300mA
+.subckt TPS7A4533 1 2 3
+Rin 1 2 500K
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.01
+.model D_tps33 D (IS=1e-12 BV=3.3 IBV=1m)
+D1 2 3 D_tps33
+.ends TPS7A4533
+
+* AP2112K-3.3 - 600mA CMOS LDO
+.subckt AP2112K_3V3 1 2 3
+Rin 1 2 300K
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.025
+.model D_ap33 D (IS=1e-12 BV=3.3 IBV=1m)
+D1 2 3 D_ap33
+.ends AP2112K_3V3
+
+* XC6206P332MR - SOT-23 LDO, 3.3V, 200mA
+.subckt XC6206_3V3 1 2 3
+Rin 1 2 1e6
+E1 4 2 1 2 0
+V_ref 4 5 DC 0
+R_reg 5 3 0.06
+.model D_xc33 D (IS=1e-12 BV=3.3 IBV=1m)
+D1 2 3 D_xc33
+.ends XC6206_3V3
+
+* ============================================================================
+* Usage: X<name> <input> <ground> <output> <model>
+* Example: XU1 vin 0 vout LM7805
+* ============================================================================

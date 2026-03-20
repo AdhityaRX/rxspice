@@ -1,0 +1,79 @@
+* ============================================================================
+* CircuitForge Pro - PNP BJT Model Library
+* 10 PNP bipolar junction transistor models
+* ============================================================================
+
+* 2N3906 - Small signal PNP (40V, 200mA, 250MHz)
+.model Q_2N3906 PNP (IS=1.41e-15 BF=180.7 NF=1.0 VAF=18.7
++ IKF=0.08 ISE=1.41e-15 NE=1.5 BR=4.977 NR=1.005
++ VAR=32 IKR=0 ISC=0 NC=2 RB=10 RE=0 RC=2.5
++ CJE=4.64p VJE=0.65 MJE=0.33 TF=633.6p TR=100n
++ CJC=3.638p VJC=0.75 MJC=0.33 XCJC=1 FC=0.5)
+
+* BC557 - Low noise PNP (45V, 100mA, 150MHz)
+.model Q_BC557 PNP (IS=1.8e-14 BF=330 NF=1.0 VAF=50
++ IKF=0.05 ISE=4e-14 NE=1.5 BR=25 NR=1
++ VAR=10 IKR=0.01 ISC=1.5e-13 NC=1.2 RB=90 RE=0.5 RC=0.6
++ CJE=10p VJE=0.68 MJE=0.5 TF=640p TR=50n
++ CJC=6p VJC=0.5 MJC=0.33 XCJC=1 FC=0.5)
+
+* BC558 - General purpose PNP (30V, 100mA, 150MHz)
+.model Q_BC558 PNP (IS=2e-14 BF=300 NF=1.0 VAF=45
++ IKF=0.045 ISE=4.5e-14 NE=1.5 BR=20 NR=1
++ VAR=10 IKR=0.01 ISC=2e-13 NC=1.2 RB=80 RE=0.5 RC=0.6
++ CJE=12p VJE=0.68 MJE=0.5 TF=650p TR=55n
++ CJC=6p VJC=0.5 MJC=0.33 XCJC=1 FC=0.5)
+
+* BC559 - Low noise PNP (30V, 100mA, 150MHz)
+.model Q_BC559 PNP (IS=1.5e-14 BF=380 NF=0.995 VAF=55
++ IKF=0.05 ISE=3e-14 NE=1.4 BR=28 NR=1
++ VAR=12 IKR=0.01 ISC=1e-13 NC=1.2 RB=95 RE=0.5 RC=0.6
++ CJE=9p VJE=0.68 MJE=0.5 TF=600p TR=45n
++ CJC=5p VJC=0.5 MJC=0.33 XCJC=1 FC=0.5)
+
+* MMBT3906 - SOT-23 version of 2N3906
+.model Q_MMBT3906 PNP (IS=1.41e-15 BF=180.7 NF=1.0 VAF=18.7
++ IKF=0.08 ISE=1.41e-15 NE=1.5 BR=4.977 NR=1.005
++ VAR=32 IKR=0 ISC=0 NC=2 RB=10 RE=0 RC=2.5
++ CJE=4.64p VJE=0.65 MJE=0.33 TF=633.6p TR=100n
++ CJC=3.638p VJC=0.75 MJC=0.33 XCJC=1 FC=0.5)
+
+* 2N5401 - High voltage PNP (150V, 600mA, 100MHz)
+.model Q_2N5401 PNP (IS=1e-14 BF=180 NF=1.0 VAF=100
++ IKF=0.3 ISE=5e-14 NE=1.5 BR=4 NR=1
++ VAR=20 IKR=0.01 ISC=0 NC=2 RB=20 RE=0.5 RC=2
++ CJE=9p VJE=0.7 MJE=0.33 TF=700p TR=60n
++ CJC=6p VJC=0.75 MJC=0.33 XCJC=1 FC=0.5)
+
+* BC327 - Medium current PNP (45V, 800mA, 100MHz)
+.model Q_BC327 PNP (IS=2e-14 BF=280 NF=1.0 VAF=70
++ IKF=0.5 ISE=5e-14 NE=1.5 BR=15 NR=1
++ VAR=15 IKR=0.01 ISC=2e-13 NC=1.2 RB=25 RE=0.3 RC=0.5
++ CJE=20p VJE=0.7 MJE=0.4 TF=650p TR=45n
++ CJC=12p VJC=0.5 MJC=0.33 XCJC=1 FC=0.5)
+
+* TIP32A - Power PNP (60V, 3A, 3MHz)
+.model Q_TIP32A PNP (IS=1e-12 BF=40 NF=1.0 VAF=80
++ IKF=3 ISE=1e-11 NE=1.5 BR=4 NR=1
++ VAR=15 IKR=0.1 ISC=1e-11 NC=2 RB=2 RE=0.1 RC=0.3
++ CJE=200p VJE=0.75 MJE=0.4 TF=18n TR=600n
++ CJC=60p VJC=0.75 MJC=0.33 XCJC=0.5 FC=0.5)
+
+* TIP42C - Power PNP (100V, 6A, 3MHz)
+.model Q_TIP42C PNP (IS=2e-12 BF=35 NF=1.0 VAF=80
++ IKF=6 ISE=2e-11 NE=1.5 BR=4 NR=1
++ VAR=20 IKR=0.2 ISC=2e-11 NC=2 RB=1.5 RE=0.08 RC=0.2
++ CJE=350p VJE=0.75 MJE=0.4 TF=25n TR=700n
++ CJC=90p VJC=0.75 MJC=0.33 XCJC=0.5 FC=0.5)
+
+* MPSA92 - High voltage PNP (300V, 500mA, 50MHz)
+.model Q_MPSA92 PNP (IS=5e-15 BF=120 NF=1.0 VAF=100
++ IKF=0.3 ISE=5e-14 NE=1.5 BR=3 NR=1
++ VAR=25 IKR=0.01 ISC=0 NC=2 RB=30 RE=1 RC=3
++ CJE=8p VJE=0.7 MJE=0.33 TF=900p TR=90n
++ CJC=5p VJC=0.75 MJC=0.33 XCJC=1 FC=0.5)
+
+* ============================================================================
+* Usage: Q<name> <collector> <base> <emitter> <model>
+* Example: Q1 0 base out Q_2N3906
+* ============================================================================

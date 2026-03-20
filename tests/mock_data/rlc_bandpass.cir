@@ -1,0 +1,48 @@
+* ============================================================================
+* CircuitForge Pro - RLC Bandpass Filter Test Circuit
+* ============================================================================
+* Description: Series RLC bandpass filter
+* Expected Results:
+*   - Center frequency: f0 = 1/(2*pi*sqrt(L*C)) = 1/(2*pi*sqrt(1mH*100nF))
+*     f0 = 15.915 kHz
+*   - Q factor: Q = (1/R)*sqrt(L/C) = (1/100)*sqrt(1mH/100nF) = 1.0
+*   - Bandwidth: BW = f0/Q = 15.915 kHz
+*   - Lower -3dB: fL = f0 - BW/2 = ~8.0 kHz
+*   - Upper -3dB: fH = f0 + BW/2 = ~23.9 kHz
+*   - Peak gain at f0: 0 dB (series resonance, minimum impedance)
+* ============================================================================
+
+* Input signal source
+Vin in 0 AC 1
+
+* Series RLC bandpass: output taken across R
+R1 in node1 100
+L1 node1 node2 1mH
+C1 node2 out 100n
+
+* Output across resistor is actually at node 'out' to ground
+* Reconfigured: series RLC with output across R
+* Vin -- L1 -- C1 -- R1 -- GND, output across R1
+Vin2 in2 0 AC 1
+L2 in2 mid1 1mH
+C2 mid1 mid2 100n
+R2 mid2 0 100
+* Measure V(mid2) for bandpass response
+
+* Load (high impedance probe)
+Rload mid2 0 10MEG
+
+* --- Analysis Directives ---
+
+* AC sweep: 100 Hz to 1 MHz
+.ac dec 200 100 1MEG
+
+* Transient: observe ringing at resonance
+.tran 1u 2m
+
+* --- Measurements ---
+.meas AC f_center WHEN vdb(mid2)=MAX
+.meas AC bw_lower WHEN vdb(mid2)=-3 RISE=1
+.meas AC bw_upper WHEN vdb(mid2)=-3 FALL=1
+
+.end

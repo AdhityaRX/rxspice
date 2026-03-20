@@ -1,0 +1,144 @@
+* ============================================================================
+* CircuitForge Pro - DC-DC Converter Model Library
+* 10 DC-DC converter behavioral subcircuit models
+* ============================================================================
+* Simplified behavioral models for system-level simulation
+* These models capture steady-state input/output behavior
+* ============================================================================
+
+* --- Buck Converters (Step-Down) ---
+
+* MC34063A - Buck/Boost/Inverting converter (simplified buck mode)
+* Vin=3-40V, Vout=adjustable, Isw=1.5A, Fsw=100kHz
+* Pins: 1=Vin, 2=GND, 3=Vout, 4=FB (feedback)
+.subckt MC34063A_BUCK 1 2 3 4
+R_in 1 2 50K
+E_reg 5 2 4 2 -1
+V_ref 5 6 DC 1.25
+R_comp 6 2 100K
+E_out 3 2 1 2 0.4
+R_out 3 2 10
+C_out 3 2 220u
+R_fb 3 4 10K
+.ends MC34063A_BUCK
+
+* LM2596-5.0 - Simple Switcher 5V, 3A, 150kHz
+* Pins: 1=Vin, 2=GND, 3=Vout
+.subckt LM2596_5V0 1 2 3
+R_in 1 2 100K
+R_sw 1 10 0.2
+L_buck 10 3 33u
+R_dcr 10 3 0.05
+C_out 3 2 220u
+R_esr 3 2 0.05
+.model D_fly D (IS=1e-7 RS=0.05 BV=40 CJO=100p EG=0.69)
+D1 2 10 D_fly
+V_fb 3 2 DC 5.0
+R_load 3 2 10
+.ends LM2596_5V0
+
+* LM2596-3.3 - Simple Switcher 3.3V, 3A, 150kHz
+.subckt LM2596_3V3 1 2 3
+R_in 1 2 100K
+R_sw 1 10 0.2
+L_buck 10 3 33u
+C_out 3 2 220u
+.model D_fly33 D (IS=1e-7 RS=0.05 BV=40 CJO=100p EG=0.69)
+D1 2 10 D_fly33
+V_fb 3 2 DC 3.3
+R_load 3 2 10
+.ends LM2596_3V3
+
+* LM2576-5.0 - Simple Switcher 5V, 3A, 52kHz
+.subckt LM2576_5V0 1 2 3
+R_in 1 2 120K
+R_sw 1 10 0.3
+L_buck 10 3 100u
+C_out 3 2 330u
+.model D_fly5 D (IS=1e-7 RS=0.05 BV=40 CJO=100p EG=0.69)
+D1 2 10 D_fly5
+V_fb 3 2 DC 5.0
+R_load 3 2 10
+.ends LM2576_5V0
+
+* TPS5430 - 5.5-36V input, 3A, 500kHz buck
+.subckt TPS5430 1 2 3
+R_in 1 2 200K
+R_sw 1 10 0.1
+L_buck 10 3 10u
+C_out 3 2 47u
+.model D_tps D (IS=1e-7 RS=0.03 BV=40 CJO=50p EG=0.69)
+D1 2 10 D_tps
+V_fb 3 2 DC 3.3
+R_load 3 2 5
+.ends TPS5430
+
+* --- Boost Converters (Step-Up) ---
+
+* MT3608 - Boost converter, 2-24V input, up to 28V output, 1.2MHz
+* Pins: 1=Vin, 2=GND, 3=Vout
+.subckt MT3608 1 2 3
+R_in 1 2 200K
+L_boost 1 10 4.7u
+R_sw 10 2 0.15
+.model D_boost D (IS=1e-7 RS=0.05 BV=30 CJO=50p EG=0.69)
+D1 10 3 D_boost
+C_out 3 2 22u
+R_load 3 2 50
+E_boost 3 2 1 2 2.5
+.ends MT3608
+
+* XL6009 - Boost converter, 3-32V input, up to 35V, 400kHz
+.subckt XL6009 1 2 3
+R_in 1 2 150K
+L_boost 1 10 22u
+R_sw 10 2 0.12
+.model D_xl D (IS=1e-7 RS=0.05 BV=40 CJO=80p EG=0.69)
+D1 10 3 D_xl
+C_out 3 2 47u
+R_load 3 2 50
+E_boost 3 2 1 2 2.0
+.ends XL6009
+
+* TPS61040 - Low power boost, 1.8-6V in, up to 28V out
+.subckt TPS61040 1 2 3
+R_in 1 2 500K
+L_boost 1 10 10u
+R_sw 10 2 0.5
+.model D_tps61 D (IS=1e-8 RS=0.1 BV=30 CJO=20p EG=0.69)
+D1 10 3 D_tps61
+C_out 3 2 4.7u
+R_load 3 2 200
+E_boost 3 2 1 2 3.0
+.ends TPS61040
+
+* --- Buck-Boost Converters ---
+
+* LTC3780 - Synchronous buck-boost, 4-36V in, 0.8-30V out
+.subckt LTC3780 1 2 3
+R_in 1 2 300K
+L1 1 10 10u
+R_sw 10 2 0.05
+.model D_ltc D (IS=1e-7 RS=0.03 BV=40 CJO=50p EG=0.69)
+D1 10 3 D_ltc
+C_out 3 2 100u
+R_load 3 2 10
+E_reg 3 2 1 2 0.5
+.ends LTC3780
+
+* --- Isolated Converters ---
+
+* SN6505A - Transformer driver for isolated DC-DC (push-pull)
+* Simplified behavioral model
+* Pins: 1=Vin, 2=GND, 3=Vout_isolated, 4=GND_isolated
+.subckt SN6505A 1 2 3 4
+R_in 1 2 100K
+E_iso 3 4 1 2 1.0
+R_iso 3 4 10
+C_iso 3 4 10u
+.ends SN6505A
+
+* ============================================================================
+* Usage: X<name> <vin> <gnd> <vout> <model>
+* Example: XU1 vin 0 vout LM2596_5V0
+* ============================================================================

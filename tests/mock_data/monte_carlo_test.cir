@@ -1,0 +1,83 @@
+* ============================================================================
+* CircuitForge Pro - Monte Carlo Tolerance Analysis Test Circuit
+* ============================================================================
+* Description: Voltage divider with component tolerances for Monte Carlo
+*   analysis. Tests statistical variation in output voltage due to
+*   resistor tolerance spread.
+* Expected Results:
+*   - Nominal Vout = 5.0V (10K/10K divider from 10V)
+*   - With 5% resistors: Vout ranges from ~4.76V to ~5.24V (worst case)
+*   - 3-sigma spread: approximately +/- 3.5% of nominal
+*   - Statistical distribution: approximately Gaussian
+*   - With 1% resistors: Vout ranges from ~4.95V to ~5.05V
+*   - Mean should converge to 5.0V with sufficient runs
+* ============================================================================
+
+.include ../library/models/passives/resistors.lib
+
+* Input supply (ideal, no tolerance)
+Vin in 0 DC 10
+
+* --- Circuit Under Test: Voltage Divider ---
+
+* Resistors with tolerance (using .param for Monte Carlo variation)
+* 5% tolerance = uniform distribution +/- 5%
+.param R1_nom=10K
+.param R2_nom=10K
+.param tol_5pct=0.05
+.param tol_1pct=0.01
+
+* Monte Carlo parameters (flat/uniform distribution)
+.param R1_val={R1_nom*(1 + tol_5pct*(2*random()-1))}
+.param R2_val={R2_nom*(1 + tol_5pct*(2*random()-1))}
+
+* Resistive divider
+R1 in out {R1_val}
+R2 out 0 {R2_val}
+
+* Load (high impedance measurement)
+Rload out 0 1MEG
+
+* --- Reference Circuit: 1% Tolerance ---
+.param R3_val={R1_nom*(1 + tol_1pct*(2*random()-1))}
+.param R4_val={R2_nom*(1 + tol_1pct*(2*random()-1))}
+
+R3 in out_1pct {R3_val}
+R4 out_1pct 0 {R4_val}
+Rload2 out_1pct 0 1MEG
+
+* --- Temperature Variation Circuit ---
+* Same divider but with temperature-dependent resistors
+R5 in out_temp 10K R_10K_MF
+R6 out_temp 0 10K R_10K_MF
+Rload3 out_temp 0 1MEG
+
+* --- Analysis Directives ---
+
+* Operating point (baseline)
+.op
+
+* DC analysis
+.dc Vin 0 15 0.1
+
+* Temperature sweep
+.temp -40 -20 0 25 50 85 125
+
+* Monte Carlo: 1000 runs
+* (Simulator-specific syntax; this is the general directive)
+.step param run 1 1000 1
+
+* --- Measurements ---
+.meas DC Vout_nom FIND V(out) AT=10
+.meas DC Vout_1pct FIND V(out_1pct) AT=10
+.meas DC Vout_temp FIND V(out_temp) AT=10
+.meas DC divider_error PARAM {100*(Vout_nom - 5.0)/5.0}
+.meas DC divider_error_1pct PARAM {100*(Vout_1pct - 5.0)/5.0}
+
+* Statistical measurements (post-processing)
+* .meas DC Vout_mean AVG V(out) over all runs
+* .meas DC Vout_sigma STD V(out) over all runs
+* .meas DC Vout_min MIN V(out) over all runs
+* .meas DC Vout_max MAX V(out) over all runs
+
+.end

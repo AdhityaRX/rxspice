@@ -1,0 +1,59 @@
+* ============================================================================
+* CircuitForge Pro - P-Channel MOSFET Model Library
+* 10 PMOS transistor models
+* ============================================================================
+
+* IRF9540N - Power PMOS (-100V, -23A, Rds=117mR)
+.model M_IRF9540N PMOS (LEVEL=1 VTO=-4.0 KP=8.0 LAMBDA=0.01
++ CBD=2200p CBS=0 PB=0.8 CGSO=700p CGDO=100p
++ IS=1e-32 RD=0.117 RS=0.117 RG=1.5)
+
+* IRF5210 - Power PMOS (-100V, -40A, Rds=60mR)
+.model M_IRF5210 PMOS (LEVEL=1 VTO=-4.0 KP=20 LAMBDA=0.008
++ CBD=4500p CBS=0 PB=0.8 CGSO=1500p CGDO=250p
++ IS=1e-32 RD=0.06 RS=0.06 RG=0.8)
+
+* IRF9530N - Power PMOS (-100V, -14A, Rds=200mR)
+.model M_IRF9530N PMOS (LEVEL=1 VTO=-4.0 KP=4.5 LAMBDA=0.01
++ CBD=1400p CBS=0 PB=0.8 CGSO=500p CGDO=70p
++ IS=1e-32 RD=0.2 RS=0.2 RG=2)
+
+* IRF4905 - Power PMOS (-55V, -74A, Rds=20mR)
+.model M_IRF4905 PMOS (LEVEL=1 VTO=-4.0 KP=100 LAMBDA=0.005
++ CBD=7000p CBS=0 PB=0.8 CGSO=2500p CGDO=400p
++ IS=1e-32 RD=0.02 RS=0.02 RG=0.5)
+
+* BSS84 - SOT-23 PMOS (-50V, -130mA, Rds=10R)
+.model M_BSS84 PMOS (LEVEL=1 VTO=-1.7 KP=0.06 LAMBDA=0.04
++ CBD=25p CBS=0 PB=0.8 CGSO=8p CGDO=4p
++ IS=1e-32 RD=10 RS=10 RG=8)
+
+* Si2301 - SOT-23 PMOS (-20V, -2.3A, Rds=130mR)
+.model M_Si2301 PMOS (LEVEL=1 VTO=-1.2 KP=3.0 LAMBDA=0.03
++ CBD=90p CBS=0 PB=0.8 CGSO=80p CGDO=15p
++ IS=1e-32 RD=0.13 RS=0.13 RG=2)
+
+* AO3401 - SOT-23 PMOS (-30V, -4A, Rds=50mR)
+.model M_AO3401 PMOS (LEVEL=1 VTO=-1.4 KP=8 LAMBDA=0.025
++ CBD=180p CBS=0 PB=0.8 CGSO=160p CGDO=30p
++ IS=1e-32 RD=0.05 RS=0.05 RG=1.5)
+
+* FQP27P06 - Power PMOS (-60V, -27A, Rds=70mR)
+.model M_FQP27P06 PMOS (LEVEL=1 VTO=-4.0 KP=15 LAMBDA=0.01
++ CBD=2500p CBS=0 PB=0.8 CGSO=800p CGDO=120p
++ IS=1e-32 RD=0.07 RS=0.07 RG=1)
+
+* NDP6020P - Logic level PMOS (-20V, -24A, Rds=50mR)
+.model M_NDP6020P PMOS (LEVEL=1 VTO=-1.5 KP=30 LAMBDA=0.02
++ CBD=1800p CBS=0 PB=0.8 CGSO=700p CGDO=100p
++ IS=1e-32 RD=0.05 RS=0.05 RG=0.8)
+
+* IRLML6402 - SOT-23 logic level PMOS (-20V, -3.7A, Rds=65mR)
+.model M_IRLML6402 PMOS (LEVEL=1 VTO=-1.0 KP=6 LAMBDA=0.03
++ CBD=250p CBS=0 PB=0.8 CGSO=200p CGDO=35p
++ IS=1e-32 RD=0.065 RS=0.065 RG=2)
+
+* ============================================================================
+* Usage: M<name> <drain> <gate> <source> <body> <model>
+* Example: M1 drain gate vdd vdd M_IRF9540N
+* ============================================================================

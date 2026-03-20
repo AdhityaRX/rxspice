@@ -1,0 +1,84 @@
+* ============================================================================
+* CircuitForge Pro - N-Channel MOSFET Model Library
+* 15 NMOS transistor models
+* ============================================================================
+
+* IRF540N - Power NMOS (100V, 33A, Rds=44mR)
+.model M_IRF540N NMOS (LEVEL=1 VTO=4.0 KP=20.43 LAMBDA=0.01
++ CBD=3260p CBS=0 PB=0.8 CGSO=963p CGDO=140p
++ IS=1e-32 RD=0.044 RS=0.044 RG=1.0)
+
+* IRF530N - Power NMOS (100V, 17A, Rds=90mR)
+.model M_IRF530N NMOS (LEVEL=1 VTO=4.0 KP=10.0 LAMBDA=0.01
++ CBD=1800p CBS=0 PB=0.8 CGSO=600p CGDO=80p
++ IS=1e-32 RD=0.09 RS=0.09 RG=1.5)
+
+* IRF3205 - Power NMOS (55V, 110A, Rds=8mR)
+.model M_IRF3205 NMOS (LEVEL=1 VTO=4.0 KP=150 LAMBDA=0.005
++ CBD=9800p CBS=0 PB=0.8 CGSO=3000p CGDO=500p
++ IS=1e-32 RD=0.008 RS=0.008 RG=0.5)
+
+* IRFZ44N - Power NMOS (55V, 49A, Rds=17.5mR)
+.model M_IRFZ44N NMOS (LEVEL=1 VTO=4.0 KP=80 LAMBDA=0.008
++ CBD=5000p CBS=0 PB=0.8 CGSO=1500p CGDO=250p
++ IS=1e-32 RD=0.0175 RS=0.0175 RG=0.8)
+
+* 2N7000 - Small signal NMOS (60V, 200mA, Rds=1.8R)
+.model M_2N7000 NMOS (LEVEL=1 VTO=2.0 KP=0.15 LAMBDA=0.04
++ CBD=35p CBS=0 PB=0.8 CGSO=10p CGDO=5p
++ IS=1e-32 RD=1.8 RS=1.8 RG=5)
+
+* 2N7002 - SOT-23 NMOS (60V, 115mA, Rds=7.5R)
+.model M_2N7002 NMOS (LEVEL=1 VTO=2.1 KP=0.1 LAMBDA=0.04
++ CBD=20p CBS=0 PB=0.8 CGSO=8p CGDO=4p
++ IS=1e-32 RD=7.5 RS=7.5 RG=8)
+
+* BSS138 - Logic level NMOS (50V, 220mA, Rds=3.5R)
+.model M_BSS138 NMOS (LEVEL=1 VTO=1.3 KP=0.12 LAMBDA=0.04
++ CBD=30p CBS=0 PB=0.8 CGSO=11p CGDO=5p
++ IS=1e-32 RD=3.5 RS=3.5 RG=6)
+
+* IRLZ44N - Logic level NMOS (55V, 47A, Rds=22mR)
+.model M_IRLZ44N NMOS (LEVEL=1 VTO=2.0 KP=60 LAMBDA=0.008
++ CBD=4500p CBS=0 PB=0.8 CGSO=1300p CGDO=200p
++ IS=1e-32 RD=0.022 RS=0.022 RG=0.8)
+
+* IRL540N - Logic level NMOS (100V, 36A, Rds=44mR)
+.model M_IRL540N NMOS (LEVEL=1 VTO=2.0 KP=22 LAMBDA=0.01
++ CBD=3300p CBS=0 PB=0.8 CGSO=980p CGDO=145p
++ IS=1e-32 RD=0.044 RS=0.044 RG=1.0)
+
+* IRF740 - High voltage NMOS (400V, 10A, Rds=550mR)
+.model M_IRF740 NMOS (LEVEL=1 VTO=4.0 KP=3.0 LAMBDA=0.003
++ CBD=600p CBS=0 PB=0.8 CGSO=300p CGDO=50p
++ IS=1e-32 RD=0.55 RS=0.55 RG=3)
+
+* IRF840 - High voltage NMOS (500V, 8A, Rds=850mR)
+.model M_IRF840 NMOS (LEVEL=1 VTO=4.0 KP=2.0 LAMBDA=0.002
++ CBD=450p CBS=0 PB=0.8 CGSO=250p CGDO=40p
++ IS=1e-32 RD=0.85 RS=0.85 RG=3.5)
+
+* Si2302 - SOT-23 NMOS (20V, 2.6A, Rds=90mR)
+.model M_Si2302 NMOS (LEVEL=1 VTO=1.2 KP=5.0 LAMBDA=0.03
++ CBD=100p CBS=0 PB=0.8 CGSO=100p CGDO=20p
++ IS=1e-32 RD=0.09 RS=0.09 RG=2)
+
+* AO3400 - SOT-23 NMOS (30V, 5.7A, Rds=30mR)
+.model M_AO3400 NMOS (LEVEL=1 VTO=1.4 KP=12 LAMBDA=0.025
++ CBD=200p CBS=0 PB=0.8 CGSO=200p CGDO=40p
++ IS=1e-32 RD=0.03 RS=0.03 RG=1.5)
+
+* FQP30N06L - Logic level NMOS (60V, 32A, Rds=35mR)
+.model M_FQP30N06L NMOS (LEVEL=1 VTO=2.5 KP=35 LAMBDA=0.01
++ CBD=2800p CBS=0 PB=0.8 CGSO=900p CGDO=130p
++ IS=1e-32 RD=0.035 RS=0.035 RG=1.0)
+
+* STN4NF03L - Logic level NMOS (30V, 6.5A, Rds=60mR)
+.model M_STN4NF03L NMOS (LEVEL=1 VTO=1.5 KP=8 LAMBDA=0.03
++ CBD=350p CBS=0 PB=0.8 CGSO=150p CGDO=25p
++ IS=1e-32 RD=0.06 RS=0.06 RG=2)
+
+* ============================================================================
+* Usage: M<name> <drain> <gate> <source> <body> <model>
+* Example: M1 drain gate 0 0 M_IRF540N
+* ============================================================================

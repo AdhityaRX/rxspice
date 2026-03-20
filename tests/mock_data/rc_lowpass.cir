@@ -1,0 +1,43 @@
+* ============================================================================
+* CircuitForge Pro - RC Low-Pass Filter Test Circuit
+* ============================================================================
+* Description: Simple first-order RC low-pass filter
+* Expected Results:
+*   - DC gain: 0 dB (unity)
+*   - -3dB cutoff frequency: f_c = 1/(2*pi*R*C) = 1/(2*pi*1K*100n) = 1.59 kHz
+*   - Roll-off: -20 dB/decade above f_c
+*   - Phase at f_c: -45 degrees
+*   - Time constant: tau = R*C = 100 us
+*   - Step response: 63.2% at t=tau, 99.3% at t=5*tau
+* ============================================================================
+
+.include ../library/models/passives/resistors.lib
+.include ../library/models/passives/capacitors.lib
+
+* Input signal source
+Vin in 0 AC 1 SIN(0 1 1K)
+
+* RC filter network
+R1 in out 1K
+C1 out 0 100n
+
+* Load resistor (high impedance measurement)
+Rload out 0 1MEG
+
+* --- Analysis Directives ---
+
+* AC sweep: 10 Hz to 10 MHz, 100 points per decade
+.ac dec 100 10 10MEG
+
+* Transient: 5ms total, 1us step (5 time constants for step response)
+.tran 1u 5m
+
+* Operating point
+.op
+
+* --- Measurements ---
+.meas AC f3db WHEN vdb(out)=-3
+.meas AC phase_at_fc FIND vp(out) WHEN vdb(out)=-3
+.meas TRAN tau WHEN V(out)=0.632 RISE=1
+
+.end

@@ -1,0 +1,180 @@
+* ============================================================================
+* CircuitForge Pro - Digital Gate Model Library
+* 20 digital gate models using behavioral voltage sources
+* ============================================================================
+* All gates use 0V=logic LOW, 5V=logic HIGH (TTL/CMOS compatible)
+* Propagation delay modeled via RC at output
+* Behavioral sources use B-element syntax
+* ============================================================================
+
+* --- 2-Input AND Gate ---
+* Pins: 1=A, 2=B, 3=Y (output)
+.subckt AND2 1 2 3
+B_and 4 0 V = {5*uramp(V(1)-2.5)/2.5 * uramp(V(2)-2.5)/2.5}
+R_prop 4 3 100
+C_prop 3 0 10p
+.ends AND2
+
+* --- 3-Input AND Gate ---
+.subckt AND3 1 2 3 4
+B_and 5 0 V = {5*uramp(V(1)-2.5)/2.5 * uramp(V(2)-2.5)/2.5 * uramp(V(3)-2.5)/2.5}
+R_prop 5 4 100
+C_prop 4 0 10p
+.ends AND3
+
+* --- 4-Input AND Gate ---
+.subckt AND4 1 2 3 4 5
+B_and 6 0 V = {5*uramp(V(1)-2.5)/2.5 * uramp(V(2)-2.5)/2.5 * uramp(V(3)-2.5)/2.5 * uramp(V(4)-2.5)/2.5}
+R_prop 6 5 100
+C_prop 5 0 10p
+.ends AND4
+
+* --- 2-Input OR Gate ---
+* Pins: 1=A, 2=B, 3=Y (output)
+.subckt OR2 1 2 3
+B_or 4 0 V = {5*max(uramp(V(1)-2.5)/2.5, uramp(V(2)-2.5)/2.5)}
+R_prop 4 3 100
+C_prop 3 0 10p
+.ends OR2
+
+* --- 3-Input OR Gate ---
+.subckt OR3 1 2 3 4
+B_or 5 0 V = {5*max(max(uramp(V(1)-2.5)/2.5, uramp(V(2)-2.5)/2.5), uramp(V(3)-2.5)/2.5)}
+R_prop 5 4 100
+C_prop 4 0 10p
+.ends OR3
+
+* --- 4-Input OR Gate ---
+.subckt OR4 1 2 3 4 5
+B_or 6 0 V = {5*max(max(uramp(V(1)-2.5)/2.5, uramp(V(2)-2.5)/2.5), max(uramp(V(3)-2.5)/2.5, uramp(V(4)-2.5)/2.5))}
+R_prop 6 5 100
+C_prop 5 0 10p
+.ends OR4
+
+* --- 2-Input NAND Gate ---
+* Pins: 1=A, 2=B, 3=Y (output)
+.subckt NAND2 1 2 3
+B_nand 4 0 V = {5*(1 - uramp(V(1)-2.5)/2.5 * uramp(V(2)-2.5)/2.5)}
+R_prop 4 3 100
+C_prop 3 0 10p
+.ends NAND2
+
+* --- 3-Input NAND Gate ---
+.subckt NAND3 1 2 3 4
+B_nand 5 0 V = {5*(1 - uramp(V(1)-2.5)/2.5 * uramp(V(2)-2.5)/2.5 * uramp(V(3)-2.5)/2.5)}
+R_prop 5 4 100
+C_prop 4 0 10p
+.ends NAND3
+
+* --- 4-Input NAND Gate ---
+.subckt NAND4 1 2 3 4 5
+B_nand 6 0 V = {5*(1 - uramp(V(1)-2.5)/2.5 * uramp(V(2)-2.5)/2.5 * uramp(V(3)-2.5)/2.5 * uramp(V(4)-2.5)/2.5)}
+R_prop 6 5 100
+C_prop 5 0 10p
+.ends NAND4
+
+* --- 2-Input NOR Gate ---
+* Pins: 1=A, 2=B, 3=Y (output)
+.subckt NOR2 1 2 3
+B_nor 4 0 V = {5*(1 - max(uramp(V(1)-2.5)/2.5, uramp(V(2)-2.5)/2.5))}
+R_prop 4 3 100
+C_prop 3 0 10p
+.ends NOR2
+
+* --- 3-Input NOR Gate ---
+.subckt NOR3 1 2 3 4
+B_nor 5 0 V = {5*(1 - max(max(uramp(V(1)-2.5)/2.5, uramp(V(2)-2.5)/2.5), uramp(V(3)-2.5)/2.5))}
+R_prop 5 4 100
+C_prop 4 0 10p
+.ends NOR3
+
+* --- 2-Input XOR Gate ---
+* Pins: 1=A, 2=B, 3=Y (output)
+.subckt XOR2 1 2 3
+B_xor 4 0 V = {5*abs(uramp(V(1)-2.5)/2.5 - uramp(V(2)-2.5)/2.5)}
+R_prop 4 3 100
+C_prop 3 0 10p
+.ends XOR2
+
+* --- 2-Input XNOR Gate ---
+.subckt XNOR2 1 2 3
+B_xnor 4 0 V = {5*(1 - abs(uramp(V(1)-2.5)/2.5 - uramp(V(2)-2.5)/2.5))}
+R_prop 4 3 100
+C_prop 3 0 10p
+.ends XNOR2
+
+* --- NOT Gate (Inverter) ---
+* Pins: 1=A (input), 2=Y (output)
+.subckt NOT 1 2
+B_not 3 0 V = {5*(1 - uramp(V(1)-2.5)/2.5)}
+R_prop 3 2 100
+C_prop 2 0 10p
+.ends NOT
+
+* --- Buffer ---
+* Pins: 1=A (input), 2=Y (output)
+.subckt BUF 1 2
+B_buf 3 0 V = {5*uramp(V(1)-2.5)/2.5}
+R_prop 3 2 100
+C_prop 2 0 10p
+.ends BUF
+
+* --- Tri-State Buffer ---
+* Pins: 1=A (input), 2=EN (enable, active high), 3=Y (output)
+.subckt TRIBUF 1 2 3
+B_tri 4 0 V = {if(V(2)>2.5, 5*uramp(V(1)-2.5)/2.5, 2.5)}
+R_prop 4 3 100
+C_prop 3 0 10p
+.ends TRIBUF
+
+* --- D Flip-Flop (behavioral, rising-edge triggered) ---
+* Pins: 1=D, 2=CLK, 3=Q, 4=Qbar
+* Uses capacitor memory element for state
+.subckt DFF 1 2 3 4
+* Edge detector on clock
+R_edge 2 5 1K
+C_edge 5 0 1p
+B_clk_edge 6 0 V = {5*uramp(V(2)-V(5))/2.5}
+* Latch: captures D on rising edge
+B_q 7 0 V = {if(V(6)>2.5, 5*uramp(V(1)-2.5)/2.5, V(3))}
+R_q 7 3 100
+C_q 3 0 50p
+* Complement output
+B_qbar 8 0 V = {5 - V(3)}
+R_qbar 8 4 100
+C_qbar 4 0 50p
+.ends DFF
+
+* --- SR Latch (NOR-based) ---
+* Pins: 1=S (set), 2=R (reset), 3=Q, 4=Qbar
+.subckt SRLATCH 1 2 3 4
+B_q 5 0 V = {if(V(1)>2.5, 5, if(V(2)>2.5, 0, V(3)))}
+R_q 5 3 100
+C_q 3 0 50p
+B_qbar 6 0 V = {5 - V(3)}
+R_qbar 6 4 100
+C_qbar 4 0 50p
+.ends SRLATCH
+
+* --- 2-to-1 Multiplexer ---
+* Pins: 1=A, 2=B, 3=SEL, 4=Y
+.subckt MUX2 1 2 3 4
+B_mux 5 0 V = {if(V(3)>2.5, V(2), V(1))}
+R_prop 5 4 100
+C_prop 4 0 10p
+.ends MUX2
+
+* --- Schmitt Trigger Inverter ---
+* Pins: 1=A (input), 2=Y (output)
+* Hysteresis: Vth_high=3.0V, Vth_low=2.0V
+.subckt SCHMITT_INV 1 2
+B_sch 3 0 V = {if(V(1)>3.0, 0, if(V(1)<2.0, 5, V(2)))}
+R_prop 3 2 100
+C_prop 2 0 20p
+.ends SCHMITT_INV
+
+* ============================================================================
+* Usage: X<name> <pins...> <model>
+* Example: XG1 a b y AND2
+* Example: XFF1 d clk q qbar DFF
+* ============================================================================

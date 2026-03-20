@@ -1,0 +1,70 @@
+* ============================================================================
+* CircuitForge Pro - MOSFET Gate Driver Test Circuit
+* ============================================================================
+* Description: Push-pull MOSFET gate driver with bootstrap
+*   Uses complementary NPN/PNP totem-pole to drive NMOS power FET gate.
+*   Simulates high-current gate charge/discharge for fast switching.
+* Expected Results:
+*   - Gate charge time: Qg/Ig ~ 70nC/1A ~ 70ns
+*   - Turn-on delay: ~50-100ns (dominated by Miller plateau)
+*   - Turn-off delay: ~30-70ns
+*   - Gate voltage swing: 0V to 10V
+*   - Load current: Vdd/Rload = 12V/1ohm = 12A (through IRF540N)
+*   - Switching loss: proportional to transition time * Vds * Id
+* ============================================================================
+
+.include ../library/models/transistors/npn_bjt.lib
+.include ../library/models/transistors/pnp_bjt.lib
+.include ../library/models/transistors/nmos.lib
+.include ../library/models/diodes/signal_diodes.lib
+
+* Supply voltages
+Vdd vdd 0 DC 12
+Vdrv vdrv 0 DC 10
+
+* PWM input signal: 100kHz, 50% duty
+Vpwm pwm_in 0 PULSE(0 5 0 10n 10n 5u 10u)
+
+* --- Totem-Pole Gate Driver Stage ---
+
+* Input buffer resistor
+Rin pwm_in base_drv 100
+
+* NPN pull-up (sources current to gate)
+Q1 vdrv base_drv gate Q_2N2222
+
+* PNP pull-down (sinks current from gate)
+Q2 0 base_drv gate Q_2N3906
+
+* Gate resistor (limits peak current, damps ringing)
+Rgate gate gate_fet 4.7
+
+* --- Power MOSFET Stage ---
+
+* Power NMOS
+M1 drain gate_fet 0 0 M_IRF540N
+
+* Drain load
+Rload vdd drain 1
+
+* Drain-source snubber (optional, reduces ringing)
+Rsnub drain snub 10
+Csnub snub 0 1n
+
+* Gate-source pull-down (ensures off state)
+Rgs gate_fet 0 10K
+
+* --- Analysis Directives ---
+
+* Transient: 50us (5 switching cycles), fine timestep for edges
+.tran 1n 50u
+
+* --- Measurements ---
+.meas TRAN t_rise TRIG V(gate_fet) VAL=1 RISE=1 TARG V(gate_fet) VAL=9 RISE=1
+.meas TRAN t_fall TRIG V(gate_fet) VAL=9 FALL=1 TARG V(gate_fet) VAL=1 FALL=1
+.meas TRAN t_on TRIG V(pwm_in) VAL=2.5 RISE=1 TARG V(drain) VAL=6 FALL=1
+.meas TRAN t_off TRIG V(pwm_in) VAL=2.5 FALL=1 TARG V(drain) VAL=6 RISE=1
+.meas TRAN Vdrain_on FIND V(drain) AT=7u
+.meas TRAN Id_on FIND I(Rload) AT=7u
+
+.end

@@ -1,0 +1,226 @@
+* ============================================================================
+* CircuitForge Pro - Inductor Model Library
+* 30 inductor models covering 1nH to 100mH
+* ============================================================================
+* Inductor subcircuit models with series resistance (DCR) and
+* parallel capacitance (self-resonance model)
+* Pins: 1=in, 2=out
+* ============================================================================
+
+* --- Chip Inductors (SMD, small values) ---
+* L_1N0: 1nH, DCR=0.02 ohm, SRF=15GHz
+.subckt L_1N0 1 2
+L1 1 3 1n
+R_dcr 3 2 0.02
+C_par 1 2 0.1p
+.ends L_1N0
+
+* L_2N2: 2.2nH, DCR=0.03 ohm, SRF=12GHz
+.subckt L_2N2 1 2
+L1 1 3 2.2n
+R_dcr 3 2 0.03
+C_par 1 2 0.08p
+.ends L_2N2
+
+* L_4N7: 4.7nH, DCR=0.05 ohm, SRF=10GHz
+.subckt L_4N7 1 2
+L1 1 3 4.7n
+R_dcr 3 2 0.05
+C_par 1 2 0.05p
+.ends L_4N7
+
+* L_10N: 10nH, DCR=0.08 ohm, SRF=6GHz
+.subckt L_10N 1 2
+L1 1 3 10n
+R_dcr 3 2 0.08
+C_par 1 2 0.07p
+.ends L_10N
+
+* L_22N: 22nH, DCR=0.1 ohm, SRF=4GHz
+.subckt L_22N 1 2
+L1 1 3 22n
+R_dcr 3 2 0.1
+C_par 1 2 0.07p
+.ends L_22N
+
+* L_47N: 47nH, DCR=0.15 ohm, SRF=2.5GHz
+.subckt L_47N 1 2
+L1 1 3 47n
+R_dcr 3 2 0.15
+C_par 1 2 0.09p
+.ends L_47N
+
+* L_100N: 100nH, DCR=0.2 ohm, SRF=1.8GHz
+.subckt L_100N 1 2
+L1 1 3 100n
+R_dcr 3 2 0.2
+C_par 1 2 0.08p
+.ends L_100N
+
+* L_220N: 220nH, DCR=0.3 ohm, SRF=1.1GHz
+.subckt L_220N 1 2
+L1 1 3 220n
+R_dcr 3 2 0.3
+C_par 1 2 0.1p
+.ends L_220N
+
+* L_470N: 470nH, DCR=0.4 ohm, SRF=750MHz
+.subckt L_470N 1 2
+L1 1 3 470n
+R_dcr 3 2 0.4
+C_par 1 2 0.1p
+.ends L_470N
+
+* --- Ferrite Core Inductors (medium values) ---
+* L_1U0: 1uH, DCR=0.1 ohm, SRF=250MHz
+.subckt L_1U0 1 2
+L1 1 3 1u
+R_dcr 3 2 0.1
+C_par 1 2 0.4p
+.ends L_1U0
+
+* L_2U2: 2.2uH, DCR=0.15 ohm, SRF=150MHz
+.subckt L_2U2 1 2
+L1 1 3 2.2u
+R_dcr 3 2 0.15
+C_par 1 2 0.5p
+.ends L_2U2
+
+* L_4U7: 4.7uH, DCR=0.2 ohm, SRF=100MHz
+.subckt L_4U7 1 2
+L1 1 3 4.7u
+R_dcr 3 2 0.2
+C_par 1 2 0.5p
+.ends L_4U7
+
+* L_10U: 10uH, DCR=0.3 ohm, SRF=50MHz
+.subckt L_10U 1 2
+L1 1 3 10u
+R_dcr 3 2 0.3
+C_par 1 2 1p
+.ends L_10U
+
+* L_22U: 22uH, DCR=0.5 ohm, SRF=30MHz
+.subckt L_22U 1 2
+L1 1 3 22u
+R_dcr 3 2 0.5
+C_par 1 2 1.2p
+.ends L_22U
+
+* L_33U: 33uH, DCR=0.7 ohm, SRF=22MHz
+.subckt L_33U 1 2
+L1 1 3 33u
+R_dcr 3 2 0.7
+C_par 1 2 1.5p
+.ends L_33U
+
+* L_47U: 47uH, DCR=0.9 ohm, SRF=18MHz
+.subckt L_47U 1 2
+L1 1 3 47u
+R_dcr 3 2 0.9
+C_par 1 2 1.6p
+.ends L_47U
+
+* L_68U: 68uH, DCR=1.2 ohm, SRF=12MHz
+.subckt L_68U 1 2
+L1 1 3 68u
+R_dcr 3 2 1.2
+C_par 1 2 2.5p
+.ends L_68U
+
+* L_100U: 100uH, DCR=1.5 ohm, SRF=8MHz
+.subckt L_100U 1 2
+L1 1 3 100u
+R_dcr 3 2 1.5
+C_par 1 2 4p
+.ends L_100U
+
+* --- Power Inductors (toroidal, large values) ---
+* L_150U: 150uH, DCR=2.0 ohm, SRF=5MHz
+.subckt L_150U 1 2
+L1 1 3 150u
+R_dcr 3 2 2.0
+C_par 1 2 7p
+.ends L_150U
+
+* L_220U: 220uH, DCR=2.5 ohm, SRF=4MHz
+.subckt L_220U 1 2
+L1 1 3 220u
+R_dcr 3 2 2.5
+C_par 1 2 7p
+.ends L_220U
+
+* L_330U: 330uH, DCR=3.5 ohm, SRF=3MHz
+.subckt L_330U 1 2
+L1 1 3 330u
+R_dcr 3 2 3.5
+C_par 1 2 8p
+.ends L_330U
+
+* L_470U: 470uH, DCR=5.0 ohm, SRF=2MHz
+.subckt L_470U 1 2
+L1 1 3 470u
+R_dcr 3 2 5.0
+C_par 1 2 13p
+.ends L_470U
+
+* L_680U: 680uH, DCR=7.0 ohm, SRF=1.5MHz
+.subckt L_680U 1 2
+L1 1 3 680u
+R_dcr 3 2 7.0
+C_par 1 2 16p
+.ends L_680U
+
+* L_1M0: 1mH, DCR=10 ohm, SRF=1MHz
+.subckt L_1M0 1 2
+L1 1 3 1m
+R_dcr 3 2 10
+C_par 1 2 25p
+.ends L_1M0
+
+* L_2M2: 2.2mH, DCR=18 ohm, SRF=600kHz
+.subckt L_2M2 1 2
+L1 1 3 2.2m
+R_dcr 3 2 18
+C_par 1 2 32p
+.ends L_2M2
+
+* L_4M7: 4.7mH, DCR=30 ohm, SRF=350kHz
+.subckt L_4M7 1 2
+L1 1 3 4.7m
+R_dcr 3 2 30
+C_par 1 2 44p
+.ends L_4M7
+
+* L_10M: 10mH, DCR=50 ohm, SRF=200kHz
+.subckt L_10M 1 2
+L1 1 3 10m
+R_dcr 3 2 50
+C_par 1 2 63p
+.ends L_10M
+
+* L_22M: 22mH, DCR=90 ohm, SRF=120kHz
+.subckt L_22M 1 2
+L1 1 3 22m
+R_dcr 3 2 90
+C_par 1 2 80p
+.ends L_22M
+
+* L_47M: 47mH, DCR=150 ohm, SRF=70kHz
+.subckt L_47M 1 2
+L1 1 3 47m
+R_dcr 3 2 150
+C_par 1 2 100p
+.ends L_47M
+
+* L_100M: 100mH, DCR=280 ohm, SRF=40kHz
+.subckt L_100M 1 2
+L1 1 3 100m
+R_dcr 3 2 280
+C_par 1 2 160p
+.ends L_100M
+
+* ============================================================================
+* Usage: X<name> <node1> <node2> L_<value>
+* Example: XL1 1 2 L_10U
+* ============================================================================

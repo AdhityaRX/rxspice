@@ -1,0 +1,70 @@
+* ============================================================================
+* CircuitForge Pro - Capacitor Model Library
+* 50 capacitor models covering 1pF to 10mF
+* ============================================================================
+* SPICE capacitor models using .model C syntax
+* Parameters: VC1 (1st order voltage coeff), VC2 (2nd order voltage coeff),
+*             TC1 (1st order temp coeff), TC2 (2nd order temp coeff)
+* ============================================================================
+
+* --- Ceramic NP0/C0G Capacitors (low TC, tight tolerance) ---
+.model C_1P0_NP0 CAP (VC1=0 VC2=0 TC1=0e-6 TC2=0 TNOM=27)
+.model C_2P2_NP0 CAP (VC1=0 VC2=0 TC1=0e-6 TC2=0 TNOM=27)
+.model C_4P7_NP0 CAP (VC1=0 VC2=0 TC1=0e-6 TC2=0 TNOM=27)
+.model C_10P_NP0 CAP (VC1=0 VC2=0 TC1=0e-6 TC2=0 TNOM=27)
+.model C_22P_NP0 CAP (VC1=0 VC2=0 TC1=0e-6 TC2=0 TNOM=27)
+.model C_33P_NP0 CAP (VC1=0 VC2=0 TC1=0e-6 TC2=0 TNOM=27)
+.model C_47P_NP0 CAP (VC1=0 VC2=0 TC1=0e-6 TC2=0 TNOM=27)
+.model C_68P_NP0 CAP (VC1=0 VC2=0 TC1=0e-6 TC2=0 TNOM=27)
+.model C_100P_NP0 CAP (VC1=0 VC2=0 TC1=0e-6 TC2=0 TNOM=27)
+.model C_220P_NP0 CAP (VC1=0 VC2=0 TC1=0e-6 TC2=0 TNOM=27)
+.model C_470P_NP0 CAP (VC1=0 VC2=0 TC1=0e-6 TC2=0 TNOM=27)
+.model C_1N0_NP0 CAP (VC1=0 VC2=0 TC1=0e-6 TC2=0 TNOM=27)
+
+* --- Ceramic X7R Capacitors (moderate TC, general purpose) ---
+.model C_100P_X7R CAP (VC1=-1e-4 VC2=0 TC1=-750e-6 TC2=0 TNOM=27)
+.model C_220P_X7R CAP (VC1=-1e-4 VC2=0 TC1=-750e-6 TC2=0 TNOM=27)
+.model C_470P_X7R CAP (VC1=-1e-4 VC2=0 TC1=-750e-6 TC2=0 TNOM=27)
+.model C_1N0_X7R CAP (VC1=-1.5e-4 VC2=0 TC1=-750e-6 TC2=0 TNOM=27)
+.model C_2N2_X7R CAP (VC1=-1.5e-4 VC2=0 TC1=-750e-6 TC2=0 TNOM=27)
+.model C_4N7_X7R CAP (VC1=-1.5e-4 VC2=0 TC1=-750e-6 TC2=0 TNOM=27)
+.model C_10N_X7R CAP (VC1=-2e-4 VC2=0 TC1=-1000e-6 TC2=0 TNOM=27)
+.model C_22N_X7R CAP (VC1=-2e-4 VC2=0 TC1=-1000e-6 TC2=0 TNOM=27)
+.model C_47N_X7R CAP (VC1=-2e-4 VC2=0 TC1=-1000e-6 TC2=0 TNOM=27)
+.model C_100N_X7R CAP (VC1=-3e-4 VC2=0 TC1=-1000e-6 TC2=0 TNOM=27)
+.model C_220N_X7R CAP (VC1=-3e-4 VC2=0 TC1=-1000e-6 TC2=0 TNOM=27)
+.model C_470N_X7R CAP (VC1=-3e-4 VC2=0 TC1=-1000e-6 TC2=0 TNOM=27)
+.model C_1U0_X7R CAP (VC1=-4e-4 VC2=0 TC1=-1000e-6 TC2=0 TNOM=27)
+.model C_2U2_X7R CAP (VC1=-4e-4 VC2=0 TC1=-1200e-6 TC2=0 TNOM=27)
+.model C_4U7_X7R CAP (VC1=-5e-4 VC2=0 TC1=-1200e-6 TC2=0 TNOM=27)
+.model C_10U_X7R CAP (VC1=-6e-4 VC2=0 TC1=-1500e-6 TC2=0 TNOM=27)
+
+* --- Electrolytic Capacitors (high TC, large values) ---
+.model C_1U0_ELEC CAP (VC1=0 VC2=0 TC1=-2000e-6 TC2=0 TNOM=27)
+.model C_2U2_ELEC CAP (VC1=0 VC2=0 TC1=-2000e-6 TC2=0 TNOM=27)
+.model C_4U7_ELEC CAP (VC1=0 VC2=0 TC1=-2000e-6 TC2=0 TNOM=27)
+.model C_10U_ELEC CAP (VC1=0 VC2=0 TC1=-2500e-6 TC2=0 TNOM=27)
+.model C_22U_ELEC CAP (VC1=0 VC2=0 TC1=-2500e-6 TC2=0 TNOM=27)
+.model C_47U_ELEC CAP (VC1=0 VC2=0 TC1=-3000e-6 TC2=0 TNOM=27)
+.model C_100U_ELEC CAP (VC1=0 VC2=0 TC1=-3000e-6 TC2=0 TNOM=27)
+.model C_220U_ELEC CAP (VC1=0 VC2=0 TC1=-3500e-6 TC2=0 TNOM=27)
+.model C_470U_ELEC CAP (VC1=0 VC2=0 TC1=-3500e-6 TC2=0 TNOM=27)
+.model C_1M0_ELEC CAP (VC1=0 VC2=0 TC1=-4000e-6 TC2=0 TNOM=27)
+.model C_2M2_ELEC CAP (VC1=0 VC2=0 TC1=-4000e-6 TC2=0 TNOM=27)
+.model C_4M7_ELEC CAP (VC1=0 VC2=0 TC1=-4500e-6 TC2=0 TNOM=27)
+.model C_10M_ELEC CAP (VC1=0 VC2=0 TC1=-5000e-6 TC2=0 TNOM=27)
+
+* --- Film Capacitors (polypropylene, low loss) ---
+.model C_1N0_PP CAP (VC1=0 VC2=0 TC1=-200e-6 TC2=0 TNOM=27)
+.model C_10N_PP CAP (VC1=0 VC2=0 TC1=-200e-6 TC2=0 TNOM=27)
+.model C_100N_PP CAP (VC1=0 VC2=0 TC1=-200e-6 TC2=0 TNOM=27)
+.model C_470N_PP CAP (VC1=0 VC2=0 TC1=-250e-6 TC2=0 TNOM=27)
+.model C_1U0_PP CAP (VC1=0 VC2=0 TC1=-250e-6 TC2=0 TNOM=27)
+.model C_2U2_PP CAP (VC1=0 VC2=0 TC1=-300e-6 TC2=0 TNOM=27)
+.model C_4U7_PP CAP (VC1=0 VC2=0 TC1=-300e-6 TC2=0 TNOM=27)
+.model C_10U_PP CAP (VC1=0 VC2=0 TC1=-350e-6 TC2=0 TNOM=27)
+
+* ============================================================================
+* Usage: C<name> <node+> <node-> <value> <model>
+* Example: C1 1 0 100n C_100N_X7R
+* ============================================================================

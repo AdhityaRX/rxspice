@@ -1,0 +1,60 @@
+* ============================================================================
+* CircuitForge Pro - Op-Amp Inverting Amplifier Test Circuit
+* ============================================================================
+* Description: LM741 inverting amplifier configuration
+* Expected Results:
+*   - Closed-loop gain: Av = -Rf/Rin = -100K/10K = -10 (20 dB)
+*   - Input impedance: Zin = Rin = 10K (virtual ground at inv. input)
+*   - Output impedance: Zout ~ Rout_opamp / (1 + loop_gain) ~ very low
+*   - Bandwidth: GBW/|Av| = 1MHz/10 = 100 kHz (-3dB)
+*   - Phase: 180 degrees at midband (inverting)
+*   - DC output: 0V (with symmetric supplies and no offset)
+*   - For 100mV input: output should be -1.0V
+* ============================================================================
+
+.include ../library/models/opamps/opamps.lib
+
+* Dual power supply
+Vcc vcc 0 DC 15
+Vee vee 0 DC -15
+
+* Op-amp (pins: non-inv, inv, output)
+XU1 0 inv out LM741
+
+* Input resistor
+Rin in inv 10K
+
+* Feedback resistor
+Rf inv out 100K
+
+* Non-inverting input to ground (through the subcircuit)
+* The non-inv pin is already connected to ground (node 0)
+
+* Input signal
+Vin in 0 AC 1 SIN(0 100m 1K)
+
+* Output load
+Rload out 0 10K
+
+* --- Analysis Directives ---
+
+* Operating point
+.op
+
+* AC sweep: 1 Hz to 100 MHz
+.ac dec 100 1 100MEG
+
+* Transient: 5ms at 1kHz
+.tran 1u 5m
+
+* DC sweep: check linearity
+.dc Vin -1.5 1.5 10m
+
+* --- Measurements ---
+.meas AC gain_dc FIND vdb(out) AT=10
+.meas AC gain_phase FIND vp(out) AT=1K
+.meas AC f3db WHEN vdb(out)={gain_dc-3}
+.meas TRAN vout_peak MAX V(out)
+.meas TRAN vout_min MIN V(out)
+
+.end

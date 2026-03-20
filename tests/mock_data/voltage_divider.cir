@@ -1,0 +1,48 @@
+* ============================================================================
+* CircuitForge Pro - Voltage Divider Test Circuit
+* ============================================================================
+* Description: Basic resistive voltage divider
+* Expected Results:
+*   - Output voltage: Vout = Vin * R2/(R1+R2) = 10 * 10K/(10K+10K) = 5.0V
+*   - Output impedance: Zout = R1||R2 = 10K||10K = 5K ohms
+*   - With 10K load: Vout = 10 * (R2||Rload)/(R1 + R2||Rload)
+*     = 10 * 5K/(10K+5K) = 3.333V
+*   - Power dissipated in R1: P_R1 = (Vin-Vout)^2/R1 = 25/10K = 2.5mW
+*   - Power dissipated in R2: P_R2 = Vout^2/R2 = 25/10K = 2.5mW
+*   - Total current: I = Vin/(R1+R2) = 10/20K = 0.5mA
+* ============================================================================
+
+.include ../library/models/passives/resistors.lib
+
+* Input supply
+Vin in 0 DC 10
+
+* Voltage divider
+R1 in out 10K
+R2 out 0 10K
+
+* Optional load (uncomment to test loaded divider)
+* Rload out 0 10K
+
+* --- Analysis Directives ---
+
+* Operating point
+.op
+
+* DC sweep: input 0V to 20V
+.dc Vin 0 20 0.1
+
+* AC analysis to see output impedance
+Vac in_ac 0 AC 1
+R1ac in_ac out_ac 10K
+R2ac out_ac 0 10K
+.ac dec 100 1 1MEG
+
+* --- Measurements ---
+.meas DC Vout_at_10V FIND V(out) AT=10
+.meas DC divider_ratio PARAM {Vout_at_10V/10}
+.meas OP I_total FIND I(R1) AT=0
+.meas OP P_R1 PARAM {(V(in)-V(out))*I(R1)}
+.meas OP P_R2 PARAM {V(out)*I(R2)}
+
+.end

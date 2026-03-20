@@ -1,0 +1,311 @@
+* ============================================================================
+* CircuitForge Pro - Op-Amp Subcircuit Model Library
+* 30 op-amp behavioral models (VCVS + resistors)
+* Pins: 1=non-inverting input, 2=inverting input, 3=output
+* ============================================================================
+* Behavioral model structure:
+*   Rin: input resistance between pins 1 and 2
+*   E1: voltage-controlled voltage source (open-loop gain)
+*   Rout: output resistance
+*   Cp: dominant pole compensation capacitor
+* ============================================================================
+
+* --- LM741 - Classic general purpose op-amp ---
+* Aol=200000, GBW=1MHz, Rin=2M, Rout=75, SR=0.5V/us
+.subckt LM741 1 2 3
+Rin 1 2 2e6
+E1 4 0 1 2 200000
+Rp 4 5 1
+Cp 5 0 159n
+Rout 5 3 75
+.ends LM741
+
+* --- LM741C - Commercial grade 741 ---
+.subckt LM741C 1 2 3
+Rin 1 2 2e6
+E1 4 0 1 2 200000
+Rp 4 5 1
+Cp 5 0 159n
+Rout 5 3 75
+.ends LM741C
+
+* --- LM358 - Dual op-amp (single supply) ---
+* Aol=100000, GBW=1MHz, Rin=1M, Rout=50, SR=0.3V/us
+.subckt LM358 1 2 3
+Rin 1 2 1e6
+E1 4 0 1 2 100000
+Rp 4 5 1
+Cp 5 0 159n
+Rout 5 3 50
+.ends LM358
+
+* --- LM324 - Quad op-amp (single supply) ---
+* Aol=100000, GBW=1MHz, Rin=1M, Rout=50
+.subckt LM324 1 2 3
+Rin 1 2 1e6
+E1 4 0 1 2 100000
+Rp 4 5 1
+Cp 5 0 159n
+Rout 5 3 50
+.ends LM324
+
+* --- TL072 - JFET input dual op-amp ---
+* Aol=200000, GBW=3MHz, Rin=1T, Rout=100, SR=13V/us
+.subckt TL072 1 2 3
+Rin 1 2 1e12
+E1 4 0 1 2 200000
+Rp 4 5 1
+Cp 5 0 53n
+Rout 5 3 100
+.ends TL072
+
+* --- TL074 - JFET input quad op-amp ---
+.subckt TL074 1 2 3
+Rin 1 2 1e12
+E1 4 0 1 2 200000
+Rp 4 5 1
+Cp 5 0 53n
+Rout 5 3 100
+.ends TL074
+
+* --- TL081 - JFET input single op-amp ---
+* Aol=200000, GBW=4MHz, Rin=1T, Rout=100
+.subckt TL081 1 2 3
+Rin 1 2 1e12
+E1 4 0 1 2 200000
+Rp 4 5 1
+Cp 5 0 40n
+Rout 5 3 100
+.ends TL081
+
+* --- TL082 - Dual JFET input op-amp ---
+.subckt TL082 1 2 3
+Rin 1 2 1e12
+E1 4 0 1 2 200000
+Rp 4 5 1
+Cp 5 0 40n
+Rout 5 3 100
+.ends TL082
+
+* --- NE5532 - Low noise dual op-amp (audio) ---
+* Aol=100000, GBW=10MHz, Rin=300K, Rout=20, SR=9V/us
+.subckt NE5532 1 2 3
+Rin 1 2 300e3
+E1 4 0 1 2 100000
+Rp 4 5 1
+Cp 5 0 16n
+Rout 5 3 20
+.ends NE5532
+
+* --- NE5534 - Low noise single op-amp (audio) ---
+* Aol=100000, GBW=10MHz, Rin=100K, Rout=15
+.subckt NE5534 1 2 3
+Rin 1 2 100e3
+E1 4 0 1 2 100000
+Rp 4 5 1
+Cp 5 0 16n
+Rout 5 3 15
+.ends NE5534
+
+* --- LM386 - Audio power amplifier ---
+* Aol=50000, GBW=300kHz, Rin=50K, Rout=8
+.subckt LM386 1 2 3
+Rin 1 2 50e3
+E1 4 0 1 2 50000
+Rp 4 5 1
+Cp 5 0 531n
+Rout 5 3 8
+.ends LM386
+
+* --- OPA2134 - High performance audio JFET op-amp ---
+* Aol=1000000, GBW=8MHz, Rin=1T, Rout=50, SR=20V/us
+.subckt OPA2134 1 2 3
+Rin 1 2 1e12
+E1 4 0 1 2 1e6
+Rp 4 5 1
+Cp 5 0 20n
+Rout 5 3 50
+.ends OPA2134
+
+* --- OPA2277 - Precision op-amp ---
+* Aol=2000000, GBW=1MHz, Rin=10G, Rout=60
+.subckt OPA2277 1 2 3
+Rin 1 2 10e9
+E1 4 0 1 2 2e6
+Rp 4 5 1
+Cp 5 0 159n
+Rout 5 3 60
+.ends OPA2277
+
+* --- LM4562 - Ultra low noise dual op-amp ---
+* Aol=200000, GBW=55MHz, Rin=10M, Rout=20
+.subckt LM4562 1 2 3
+Rin 1 2 10e6
+E1 4 0 1 2 200000
+Rp 4 5 1
+Cp 5 0 2.9n
+Rout 5 3 20
+.ends LM4562
+
+* --- AD8601 - CMOS rail-to-rail op-amp ---
+* Aol=500000, GBW=8.4MHz, Rin=1T, Rout=30
+.subckt AD8601 1 2 3
+Rin 1 2 1e12
+E1 4 0 1 2 500000
+Rp 4 5 1
+Cp 5 0 19n
+Rout 5 3 30
+.ends AD8601
+
+* --- MCP602 - Microchip single supply CMOS op-amp ---
+* Aol=100000, GBW=2.8MHz, Rin=1T, Rout=60
+.subckt MCP602 1 2 3
+Rin 1 2 1e12
+E1 4 0 1 2 100000
+Rp 4 5 1
+Cp 5 0 57n
+Rout 5 3 60
+.ends MCP602
+
+* --- LMC6482 - CMOS dual op-amp ---
+* Aol=500000, GBW=1.5MHz, Rin=1T, Rout=100
+.subckt LMC6482 1 2 3
+Rin 1 2 1e12
+E1 4 0 1 2 500000
+Rp 4 5 1
+Cp 5 0 106n
+Rout 5 3 100
+.ends LMC6482
+
+* --- OP07 - Precision op-amp ---
+* Aol=1200000, GBW=0.6MHz, Rin=33M, Rout=60
+.subckt OP07 1 2 3
+Rin 1 2 33e6
+E1 4 0 1 2 1.2e6
+Rp 4 5 1
+Cp 5 0 265n
+Rout 5 3 60
+.ends OP07
+
+* --- OP27 - Low noise precision op-amp ---
+* Aol=1800000, GBW=8MHz, Rin=6M, Rout=70
+.subckt OP27 1 2 3
+Rin 1 2 6e6
+E1 4 0 1 2 1.8e6
+Rp 4 5 1
+Cp 5 0 20n
+Rout 5 3 70
+.ends OP27
+
+* --- OP37 - High speed precision op-amp ---
+* Aol=1800000, GBW=63MHz, Rin=6M, Rout=70
+.subckt OP37 1 2 3
+Rin 1 2 6e6
+E1 4 0 1 2 1.8e6
+Rp 4 5 1
+Cp 5 0 2.5n
+Rout 5 3 70
+.ends OP37
+
+* --- AD8066 - FastFET high speed op-amp ---
+* Aol=100000, GBW=145MHz, Rin=1T, Rout=15
+.subckt AD8066 1 2 3
+Rin 1 2 1e12
+E1 4 0 1 2 100000
+Rp 4 5 1
+Cp 5 0 1.1n
+Rout 5 3 15
+.ends AD8066
+
+* --- OPA627 - Precision JFET op-amp ---
+* Aol=1000000, GBW=16MHz, Rin=1T, Rout=25
+.subckt OPA627 1 2 3
+Rin 1 2 1e12
+E1 4 0 1 2 1e6
+Rp 4 5 1
+Cp 5 0 10n
+Rout 5 3 25
+.ends OPA627
+
+* --- MAX4239 - Ultra precision op-amp ---
+* Aol=5000000, GBW=0.5MHz, Rin=100G, Rout=50
+.subckt MAX4239 1 2 3
+Rin 1 2 100e9
+E1 4 0 1 2 5e6
+Rp 4 5 1
+Cp 5 0 318n
+Rout 5 3 50
+.ends MAX4239
+
+* --- LT1007 - Low noise precision op-amp ---
+* Aol=5000000, GBW=8MHz, Rin=20M, Rout=60
+.subckt LT1007 1 2 3
+Rin 1 2 20e6
+E1 4 0 1 2 5e6
+Rp 4 5 1
+Cp 5 0 20n
+Rout 5 3 60
+.ends LT1007
+
+* --- LT1028 - Ultra low noise op-amp ---
+* Aol=2000000, GBW=75MHz, Rin=10M, Rout=30
+.subckt LT1028 1 2 3
+Rin 1 2 10e6
+E1 4 0 1 2 2e6
+Rp 4 5 1
+Cp 5 0 2.1n
+Rout 5 3 30
+.ends LT1028
+
+* --- AD8610 - Precision JFET op-amp ---
+* Aol=500000, GBW=25MHz, Rin=1T, Rout=20
+.subckt AD8610 1 2 3
+Rin 1 2 1e12
+E1 4 0 1 2 500000
+Rp 4 5 1
+Cp 5 0 6.4n
+Rout 5 3 20
+.ends AD8610
+
+* --- OPA1612 - Ultra low noise audio op-amp ---
+* Aol=500000, GBW=80MHz, Rin=10M, Rout=15
+.subckt OPA1612 1 2 3
+Rin 1 2 10e6
+E1 4 0 1 2 500000
+Rp 4 5 1
+Cp 5 0 2n
+Rout 5 3 15
+.ends OPA1612
+
+* --- INA128 - Instrumentation amplifier (simplified) ---
+* Aol=500000, GBW=1.3MHz, Rin=10G, Rout=40
+.subckt INA128 1 2 3
+Rin 1 2 10e9
+E1 4 0 1 2 500000
+Rp 4 5 1
+Cp 5 0 122n
+Rout 5 3 40
+.ends INA128
+
+* --- AD620 - Instrumentation amplifier (simplified) ---
+* Aol=1000000, GBW=0.8MHz, Rin=10G, Rout=30
+.subckt AD620 1 2 3
+Rin 1 2 10e9
+E1 4 0 1 2 1e6
+Rp 4 5 1
+Cp 5 0 199n
+Rout 5 3 30
+.ends AD620
+
+* --- LM13700 - Operational transconductance amplifier (simplified) ---
+* Gm=9600uS typical, Rout=100K
+.subckt LM13700 1 2 3
+Rin 1 2 26e3
+G1 0 3 1 2 9.6e-3
+Rout 3 0 100e3
+.ends LM13700
+
+* ============================================================================
+* Usage: X<name> <non-inv> <inv> <output> <model>
+* Example: XU1 inp inn out LM741
+* ============================================================================

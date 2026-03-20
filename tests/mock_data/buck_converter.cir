@@ -1,0 +1,56 @@
+* ============================================================================
+* CircuitForge Pro - SMPS Buck Converter Test Circuit
+* ============================================================================
+* Description: Synchronous buck converter, 12V to 5V
+* Topology: high-side NMOS switch, Schottky freewheeling diode, LC filter
+* Expected Results:
+*   - Output voltage: ~5V DC (duty cycle D = Vout/Vin = 5/12 = 0.417)
+*   - Switching frequency: 100 kHz
+*   - Inductor current ripple: dIL = (Vin-Vout)*D/(f*L) = (12-5)*0.417/(100K*47u) ~ 0.62A
+*   - Output voltage ripple: dVout = dIL/(8*f*Cout) ~ 1.5mV
+*   - Steady state reached in ~500us
+* ============================================================================
+
+.include ../library/models/transistors/nmos.lib
+.include ../library/models/diodes/signal_diodes.lib
+
+* Input supply
+Vin vin 0 DC 12
+
+* Input decoupling
+Cin vin 0 100u IC=12
+
+* PWM switching signal: 100kHz, 41.7% duty cycle
+Vpwm gate 0 PULSE(0 10 0 10n 10n 4.17u 10u)
+
+* High-side switch (NMOS, simplified - gate driven directly)
+M1 vin gate sw 0 M_IRF540N
+Rg_damp gate sw 10
+
+* Freewheeling diode
+D1 0 sw D_1N5819
+
+* LC output filter
+L1 sw vout 47u
+Rl_dcr sw vout 0.05
+
+* Output capacitor with ESR
+Cout vout vout_c 220u IC=5
+Resr vout_c 0 0.02
+
+* Load (5V, 1A = 5 ohm)
+Rload vout 0 5
+
+* --- Analysis Directives ---
+
+* Transient: 2ms to reach steady state, 10ns max step for switching
+.tran 10n 2m UIC
+
+* --- Measurements ---
+.meas TRAN Vout_avg AVG V(vout) FROM=1.5m TO=2m
+.meas TRAN Vout_ripple PP V(vout) FROM=1.5m TO=2m
+.meas TRAN IL_avg AVG I(L1) FROM=1.5m TO=2m
+.meas TRAN IL_ripple PP I(L1) FROM=1.5m TO=2m
+.meas TRAN efficiency PARAM {Vout_avg*IL_avg/(12*I(Vin))}
+
+.end

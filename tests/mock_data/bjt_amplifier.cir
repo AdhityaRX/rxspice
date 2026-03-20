@@ -1,0 +1,66 @@
+* ============================================================================
+* CircuitForge Pro - BJT Common-Emitter Amplifier Test Circuit
+* ============================================================================
+* Description: 2N3904 NPN common-emitter amplifier with voltage divider bias
+* Expected Results:
+*   - Quiescent point: Vce ~ 5-6V, Ic ~ 1-2mA
+*   - Voltage gain: Av = -gm * (Rc || Rload) ~ -Rc/Re_ac
+*     With bypass cap: Av ~ -Rc/re = -(4.7K)/(26mV/Ic) ~ -180
+*     Without bypass cap: Av ~ -Rc/(Re+re) ~ -4.7K/1K ~ -4.7
+*   - Input impedance: Zin = R1||R2||[beta*(re+Re)] ~ several K ohms
+*   - Output impedance: Zout ~ Rc = 4.7K
+*   - Bandwidth: limited by coupling caps and Miller effect
+* ============================================================================
+
+.include ../library/models/transistors/npn_bjt.lib
+
+* Supply
+Vcc vcc 0 DC 12
+
+* Voltage divider bias
+R1 vcc base 47K
+R2 base 0 10K
+
+* Collector resistor
+Rc vcc collector 4.7K
+
+* Emitter resistor and bypass capacitor
+Re emitter 0 1K
+Ce emitter 0 47u
+
+* Transistor
+Q1 collector base emitter Q_2N3904
+
+* Input coupling
+Cin in base 10u
+* Input signal
+Vin in 0 AC 10m SIN(0 10m 1K)
+
+* Output coupling
+Cout collector out 10u
+
+* Load
+Rload out 0 10K
+
+* --- Analysis Directives ---
+
+* Operating point
+.op
+
+* AC sweep: 10 Hz to 100 MHz
+.ac dec 100 10 100MEG
+
+* Transient: 5ms at 1kHz input
+.tran 1u 5m
+
+* DC sweep: input voltage
+.dc Vin -50m 50m 1m
+
+* --- Measurements ---
+.meas OP Ic_q FIND I(Rc) AT=0
+.meas OP Vce_q FIND V(collector,emitter) AT=0
+.meas AC gain_mid FIND vdb(out) AT=1K
+.meas AC f_low WHEN vdb(out)={gain_mid-3} RISE=1
+.meas AC f_high WHEN vdb(out)={gain_mid-3} FALL=1
+
+.end

@@ -1,0 +1,69 @@
+* ============================================================================
+* CircuitForge Pro - Resistor Model Library
+* 50 resistor models covering 1R to 10M with various tolerances
+* ============================================================================
+* SPICE resistor models using .model R syntax
+* Parameters: TC1 (1st order temp coeff), TC2 (2nd order temp coeff),
+*             RSH (sheet resistance), TNOM (nominal temperature)
+* ============================================================================
+
+* --- Carbon Film Resistors (5% tolerance, TCR ~-200 to -500 ppm/C) ---
+.model R_1R0_CF R (TC1=-200e-6 TC2=0 TNOM=27)
+.model R_2R2_CF R (TC1=-250e-6 TC2=0 TNOM=27)
+.model R_4R7_CF R (TC1=-200e-6 TC2=0 TNOM=27)
+.model R_10R_CF R (TC1=-300e-6 TC2=0 TNOM=27)
+.model R_22R_CF R (TC1=-250e-6 TC2=0 TNOM=27)
+.model R_47R_CF R (TC1=-200e-6 TC2=0 TNOM=27)
+.model R_100R_CF R (TC1=-350e-6 TC2=0 TNOM=27)
+.model R_220R_CF R (TC1=-300e-6 TC2=0 TNOM=27)
+.model R_330R_CF R (TC1=-250e-6 TC2=0 TNOM=27)
+.model R_470R_CF R (TC1=-200e-6 TC2=0 TNOM=27)
+.model R_680R_CF R (TC1=-300e-6 TC2=0 TNOM=27)
+.model R_1K0_CF R (TC1=-350e-6 TC2=0 TNOM=27)
+.model R_1K5_CF R (TC1=-250e-6 TC2=0 TNOM=27)
+.model R_2K2_CF R (TC1=-300e-6 TC2=0 TNOM=27)
+.model R_3K3_CF R (TC1=-200e-6 TC2=0 TNOM=27)
+.model R_4K7_CF R (TC1=-250e-6 TC2=0 TNOM=27)
+.model R_6K8_CF R (TC1=-300e-6 TC2=0 TNOM=27)
+.model R_10K_CF R (TC1=-350e-6 TC2=0 TNOM=27)
+.model R_15K_CF R (TC1=-250e-6 TC2=0 TNOM=27)
+.model R_22K_CF R (TC1=-300e-6 TC2=0 TNOM=27)
+.model R_33K_CF R (TC1=-200e-6 TC2=0 TNOM=27)
+.model R_47K_CF R (TC1=-350e-6 TC2=0 TNOM=27)
+.model R_68K_CF R (TC1=-250e-6 TC2=0 TNOM=27)
+.model R_100K_CF R (TC1=-300e-6 TC2=0 TNOM=27)
+.model R_220K_CF R (TC1=-400e-6 TC2=0 TNOM=27)
+.model R_470K_CF R (TC1=-350e-6 TC2=0 TNOM=27)
+.model R_1M0_CF R (TC1=-500e-6 TC2=0 TNOM=27)
+.model R_10M_CF R (TC1=-500e-6 TC2=0 TNOM=27)
+
+* --- Metal Film Resistors (1% tolerance, TCR ~25-50 ppm/C) ---
+.model R_10R_MF R (TC1=25e-6 TC2=0 TNOM=27)
+.model R_47R_MF R (TC1=25e-6 TC2=0 TNOM=27)
+.model R_100R_MF R (TC1=50e-6 TC2=0 TNOM=27)
+.model R_220R_MF R (TC1=25e-6 TC2=0 TNOM=27)
+.model R_470R_MF R (TC1=50e-6 TC2=0 TNOM=27)
+.model R_1K0_MF R (TC1=25e-6 TC2=0 TNOM=27)
+.model R_2K2_MF R (TC1=50e-6 TC2=0 TNOM=27)
+.model R_4K7_MF R (TC1=25e-6 TC2=0 TNOM=27)
+.model R_10K_MF R (TC1=50e-6 TC2=0 TNOM=27)
+.model R_22K_MF R (TC1=25e-6 TC2=0 TNOM=27)
+.model R_47K_MF R (TC1=50e-6 TC2=0 TNOM=27)
+.model R_100K_MF R (TC1=25e-6 TC2=0 TNOM=27)
+
+* --- Wirewound Resistors (5% tolerance, TCR ~20-80 ppm/C, power rated) ---
+.model R_0R1_WW R (TC1=20e-6 TC2=0 TNOM=27)
+.model R_0R47_WW R (TC1=30e-6 TC2=0 TNOM=27)
+.model R_1R0_WW R (TC1=40e-6 TC2=0 TNOM=27)
+.model R_4R7_WW R (TC1=50e-6 TC2=0 TNOM=27)
+.model R_10R_WW R (TC1=60e-6 TC2=0 TNOM=27)
+.model R_47R_WW R (TC1=80e-6 TC2=0 TNOM=27)
+.model R_100R_WW R (TC1=70e-6 TC2=0 TNOM=27)
+.model R_470R_WW R (TC1=50e-6 TC2=0 TNOM=27)
+.model R_1K0_WW R (TC1=40e-6 TC2=0 TNOM=27)
+.model R_10K_WW R (TC1=60e-6 TC2=0 TNOM=27)
+
+* ============================================================================
+* Usage: R<name> <node+> <node-> <value> R_<model>
+* Example: R1 1 0 10K R_10K_MF
+* ============================================================================
