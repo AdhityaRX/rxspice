@@ -1,5 +1,5 @@
 * ============================================================================
-* CircuitForge Pro - Resistor Model Library
+* RxSPICE - Resistor Model Library
 * 50 resistor models covering 1R to 10M with various tolerances
 * ============================================================================
 * SPICE resistor models using .model R syntax

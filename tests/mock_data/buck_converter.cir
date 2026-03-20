@@ -1,5 +1,5 @@
 * ============================================================================
-* CircuitForge Pro - SMPS Buck Converter Test Circuit
+* RxSPICE - SMPS Buck Converter Test Circuit
 * ============================================================================
 * Description: Synchronous buck converter, 12V to 5V
 * Topology: high-side NMOS switch, Schottky freewheeling diode, LC filter

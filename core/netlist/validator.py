@@ -8,7 +8,7 @@ Validates a parsed Circuit for common errors:
 - Subcircuit port mismatches
 - Node connectivity issues
 
-Reference: CircuitForge Pro SRD - Netlist Module
+Reference: RxSPICE SRD - Netlist Module
 """
 
 from __future__ import annotations

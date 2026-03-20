@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Performance benchmarks for CircuitForge Pro simulation engine.
+"""Performance benchmarks for RxSPICE simulation engine.
 
 Benchmarks:
 1. MNA matrix solve for various matrix sizes (10x10, 50x50, 100x100)
@@ -243,7 +243,7 @@ def bench_sparse_solve():
 
 def main():
     print()
-    print("CircuitForge Pro - Performance Benchmarks")
+    print("RxSPICE - Performance Benchmarks")
     print("=" * 72)
 
     bench_sparse_solve()

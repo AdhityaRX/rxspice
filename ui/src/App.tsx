@@ -6,8 +6,9 @@ import PropertiesPanel from './components/PropertiesPanel/PropertiesPanel';
 import WaveformCanvas from './components/WaveformViewer/WaveformCanvas';
 import StatusBar from './components/StatusBar/StatusBar';
 import ComponentBrowser from './components/ComponentBrowser/ComponentBrowser';
+import SpiceConsole from './components/SpiceConsole/SpiceConsole';
 
-type BottomTab = 'waveform' | 'components' | 'symbol';
+type BottomTab = 'waveform' | 'components' | 'symbol' | 'spice';
 
 const App: React.FC = () => {
   // Panel sizes (percentages / pixels)
@@ -59,7 +60,7 @@ const App: React.FC = () => {
           <div className="flex flex-col overflow-hidden border-t border-ctp-surface0" style={{ height: bottomPanelHeight }}>
             {/* Tab bar */}
             <div className="flex items-center bg-ctp-crust border-b border-ctp-surface0 shrink-0">
-              {(['waveform', 'components', 'symbol'] as BottomTab[]).map((tab) => (
+              {(['waveform', 'spice', 'components', 'symbol'] as BottomTab[]).map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setBottomTab(tab)}
@@ -69,13 +70,14 @@ const App: React.FC = () => {
                       : 'text-ctp-subtext0 border-transparent hover:text-ctp-text hover:bg-ctp-surface0/50'
                     }`}
                 >
-                  {tab === 'waveform' ? 'Waveforms' : tab === 'components' ? 'Components' : 'Symbol Editor'}
+                  {tab === 'waveform' ? 'Waveforms' : tab === 'spice' ? 'SPICE Console' : tab === 'components' ? 'Components' : 'Symbol Editor'}
                 </button>
               ))}
             </div>
             {/* Tab content */}
             <div className="flex-1 overflow-hidden">
               {bottomTab === 'waveform' && <WaveformCanvas />}
+              {bottomTab === 'spice' && <SpiceConsole />}
               {bottomTab === 'components' && <ComponentBrowser />}
               {bottomTab === 'symbol' && (
                 <React.Suspense fallback={<div className="flex items-center justify-center h-full text-ctp-overlay0 text-xs">Loading...</div>}>

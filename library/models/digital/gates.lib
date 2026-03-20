@@ -1,5 +1,5 @@
 * ============================================================================
-* CircuitForge Pro - Digital Gate Model Library
+* RxSPICE - Digital Gate Model Library
 * 20 digital gate models using behavioral voltage sources
 * ============================================================================
 * All gates use 0V=logic LOW, 5V=logic HIGH (TTL/CMOS compatible)

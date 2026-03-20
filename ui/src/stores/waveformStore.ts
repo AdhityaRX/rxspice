@@ -54,6 +54,7 @@ export interface WaveformState {
   setPanX: (x: number) => void;
   setTimeRange: (start: number, end: number) => void;
   selectTrace: (id: string | null) => void;
+  setTracesFromSim: (traces: { name: string; data: { x: number; y: number }[]; unit: string; paneIndex: number }[]) => void;
   loadSampleData: () => void;
   getCursorDelta: () => { dx: number; values: Record<string, { v1: number; v2: number; dv: number }> };
 }
@@ -157,6 +158,28 @@ export const useWaveformStore = create<WaveformState>((set, get) => ({
   setPanX: (x) => set({ panX: x }),
   setTimeRange: (start, end) => set({ timeRange: { start, end } }),
   selectTrace: (id) => set({ selectedTraceId: id }),
+
+  setTracesFromSim: (simTraces) => {
+    const traces: Trace[] = simTraces.map((t, i) => {
+      const ys = t.data.map((p) => p.y);
+      return {
+        id: `sim_${t.name}_${i}`,
+        name: t.name,
+        color: getTraceColor(i),
+        data: t.data,
+        visible: true,
+        unit: t.unit,
+        paneIndex: t.paneIndex,
+        yMin: Math.min(...ys) - Math.abs(Math.min(...ys)) * 0.1 - 0.01,
+        yMax: Math.max(...ys) + Math.abs(Math.max(...ys)) * 0.1 + 0.01,
+      };
+    });
+    const xs = simTraces.flatMap((t) => t.data.map((p) => p.x));
+    set({
+      traces,
+      timeRange: { start: Math.min(...xs), end: Math.max(...xs) },
+    });
+  },
 
   loadSampleData: () => {
     const duration = 0.01;

@@ -1,4 +1,4 @@
-"""CircuitForge Pro — SPICE Netlist Module.
+"""RxSPICE — SPICE Netlist Module.
 
 Provides parsing, validation, and generation of SPICE netlists.
 

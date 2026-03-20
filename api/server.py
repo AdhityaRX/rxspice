@@ -1,4 +1,4 @@
-"""CircuitForge Pro REST API Server.
+"""RxSPICE REST API Server.
 
 FastAPI application with CORS support, serving on port 8000.
 Provides endpoints for circuit simulation, model management,
@@ -16,9 +16,9 @@ from api.routes.projects import router as projects_router
 from api.routes.export import router as export_router
 
 app = FastAPI(
-    title="CircuitForge Pro API",
+    title="RxSPICE API",
     version="1.0.0",
-    description="REST API for CircuitForge Pro SPICE simulator",
+    description="REST API for RxSPICE SPICE simulator",
 )
 
 # CORS middleware
@@ -40,7 +40,7 @@ app.include_router(export_router, prefix="/api/v1")
 @app.get("/api/v1/health")
 def health_check():
     """Health check endpoint."""
-    return {"status": "healthy", "service": "circuitforge-pro"}
+    return {"status": "healthy", "service": "rxspice"}
 
 
 @app.get("/api/v1/version")
@@ -49,7 +49,7 @@ def version():
     return {
         "version": "1.0.0",
         "api_version": "v1",
-        "engine": "CircuitForge Pro MNA Solver",
+        "engine": "RxSPICE MNA Solver",
     }
 
 

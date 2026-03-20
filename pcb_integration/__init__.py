@@ -1,4 +1,4 @@
-"""PCB Integration Module for CircuitForge Pro.
+"""PCB Integration Module for RxSPICE.
 
 Provides KiCad export, BOM generation, and Layout vs Schematic checking.
 """

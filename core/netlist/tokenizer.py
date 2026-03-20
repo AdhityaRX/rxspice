@@ -8,7 +8,7 @@ Tokenizes SPICE netlist text into a stream of typed tokens, handling:
 - Continuation lines (+ at start of line)
 - Quoted strings and curly-brace expressions
 
-Reference: CircuitForge Pro SRD - Netlist Module
+Reference: RxSPICE SRD - Netlist Module
 """
 
 from __future__ import annotations

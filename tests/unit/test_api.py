@@ -1,4 +1,4 @@
-"""Tests for CircuitForge Pro REST API and SDK.
+"""Tests for RxSPICE REST API and SDK.
 
 Covers:
 - Health endpoint

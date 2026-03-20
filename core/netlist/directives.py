@@ -3,7 +3,7 @@
 Covers all 25+ standard SPICE3 / ngspice dot directives with their
 expected argument formats and validation rules.
 
-Reference: CircuitForge Pro SRD - Netlist Module
+Reference: RxSPICE SRD - Netlist Module
 """
 
 from __future__ import annotations

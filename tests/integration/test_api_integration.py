@@ -1,4 +1,4 @@
-"""API integration tests for CircuitForge Pro REST API.
+"""API integration tests for RxSPICE REST API.
 
 Uses httpx.AsyncClient with FastAPI's TestClient-compatible ASGI transport
 to exercise all major API endpoints without starting a real server.

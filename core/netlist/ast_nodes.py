@@ -8,7 +8,7 @@ Defines the abstract syntax tree nodes produced by the parser:
 - ExpressionNode: {expression} values with parameter references
 - ParamNode: .param key=value definitions
 
-Reference: CircuitForge Pro SRD - Netlist Module
+Reference: RxSPICE SRD - Netlist Module
 """
 
 from __future__ import annotations

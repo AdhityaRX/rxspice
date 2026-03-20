@@ -1,5 +1,5 @@
 * ============================================================================
-* CircuitForge Pro - BJT Common-Emitter Amplifier Test Circuit
+* RxSPICE - BJT Common-Emitter Amplifier Test Circuit
 * ============================================================================
 * Description: 2N3904 NPN common-emitter amplifier with voltage divider bias
 * Expected Results:

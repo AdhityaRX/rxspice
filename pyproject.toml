@@ -3,14 +3,14 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "circuitforge-pro"
+name = "rxspice"
 version = "0.1.0"
 description = "Next-generation cross-platform SPICE circuit simulation platform"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.11"
 authors = [
-    {name = "CircuitForge Engineering Division"}
+    {name = "RxSPICE Engineering Division"}
 ]
 
 dependencies = [

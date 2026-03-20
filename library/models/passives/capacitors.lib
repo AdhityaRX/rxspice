@@ -1,5 +1,5 @@
 * ============================================================================
-* CircuitForge Pro - Capacitor Model Library
+* RxSPICE - Capacitor Model Library
 * 50 capacitor models covering 1pF to 10mF
 * ============================================================================
 * SPICE capacitor models using .model C syntax

@@ -3,7 +3,7 @@
 Reads .cir / .spice / .net files and builds an AST, resolves parameters,
 and returns a Circuit object ready for simulation setup.
 
-Reference: CircuitForge Pro SRD - Netlist Module
+Reference: RxSPICE SRD - Netlist Module
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 * ============================================================================
-* CircuitForge Pro - Monte Carlo Tolerance Analysis Test Circuit
+* RxSPICE - Monte Carlo Tolerance Analysis Test Circuit
 * ============================================================================
 * Description: Voltage divider with component tolerances for Monte Carlo
 *   analysis. Tests statistical variation in output voltage due to

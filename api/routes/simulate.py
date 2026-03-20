@@ -91,13 +91,19 @@ def _build_mna_components(circuit) -> list[MNAComponent]:
                 nodes=nodes, value=comp.value,
             ))
         elif prefix == "v":
-            dc_val = comp.value if comp.value is not None else 0.0
+            dc_val = comp.value
+            if dc_val is None and hasattr(comp, 'source_params') and comp.source_params:
+                dc_val = comp.source_params[0]
+            dc_val = dc_val if dc_val is not None else 0.0
             mna_components.append(MNAComponent(
                 name=comp.name, comp_type="V",
                 nodes=nodes, value=dc_val,
             ))
         elif prefix == "i":
-            dc_val = comp.value if comp.value is not None else 0.0
+            dc_val = comp.value
+            if dc_val is None and hasattr(comp, 'source_params') and comp.source_params:
+                dc_val = comp.source_params[0]
+            dc_val = dc_val if dc_val is not None else 0.0
             mna_components.append(MNAComponent(
                 name=comp.name, comp_type="I",
                 nodes=nodes, value=dc_val,

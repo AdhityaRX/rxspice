@@ -166,7 +166,7 @@ class TestKiCadExport:
         assert 'name="out"' in netlist
 
     def test_kicad_symbol_mapping(self):
-        """CircuitForge prefixes map to correct KiCad symbols."""
+        """RxSPICE prefixes map to correct KiCad symbols."""
         assert KiCadExporter.map_symbol("r") == "Device:R"
         assert KiCadExporter.map_symbol("c") == "Device:C"
         assert KiCadExporter.map_symbol("l") == "Device:L"

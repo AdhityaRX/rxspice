@@ -1,4 +1,4 @@
-# CircuitForge Pro — Build Log
+# RxSPICE — Build Log
 
 ## Build Started: 2026-03-20
 

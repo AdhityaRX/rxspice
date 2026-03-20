@@ -1,4 +1,4 @@
-"""CircuitForge Pro Python SDK.
+"""RxSPICE Python SDK.
 
 High-level API for circuit simulation:
 

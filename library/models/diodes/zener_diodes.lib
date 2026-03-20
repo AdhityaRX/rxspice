@@ -1,5 +1,5 @@
 * ============================================================================
-* CircuitForge Pro - Zener Diode Model Library
+* RxSPICE - Zener Diode Model Library
 * 5 common zener voltage models with realistic parameters
 * ============================================================================
 * Zener diodes modeled using BV (breakdown voltage) parameter

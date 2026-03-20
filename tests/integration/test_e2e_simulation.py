@@ -1,4 +1,4 @@
-"""End-to-end integration tests for the CircuitForge Pro simulation pipeline.
+"""End-to-end integration tests for the RxSPICE simulation pipeline.
 
 Tests the full flow: netlist string -> parse -> build circuit -> run analysis -> verify results.
 

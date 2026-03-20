@@ -1,5 +1,5 @@
 * ============================================================================
-* CircuitForge Pro - MOSFET Gate Driver Test Circuit
+* RxSPICE - MOSFET Gate Driver Test Circuit
 * ============================================================================
 * Description: Push-pull MOSFET gate driver with bootstrap
 *   Uses complementary NPN/PNP totem-pole to drive NMOS power FET gate.

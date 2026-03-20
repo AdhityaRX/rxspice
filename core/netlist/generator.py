@@ -3,7 +3,7 @@
 Generates a valid SPICE netlist text from a Circuit object.
 Supports round-trip: parse -> modify -> generate.
 
-Reference: CircuitForge Pro SRD - Netlist Module
+Reference: RxSPICE SRD - Netlist Module
 """
 
 from __future__ import annotations

@@ -1,10 +1,10 @@
-"""Layout vs Schematic (LVS) Checker for CircuitForge Pro.
+"""Layout vs Schematic (LVS) Checker for RxSPICE.
 
 Compares two netlists (typically one from schematic capture and one extracted
 from a PCB layout) and reports discrepancies: missing components, extra
 components, and mismatched connections.
 
-Reference: CircuitForge Pro SRD - PCB Integration Module
+Reference: RxSPICE SRD - PCB Integration Module
 """
 
 from __future__ import annotations

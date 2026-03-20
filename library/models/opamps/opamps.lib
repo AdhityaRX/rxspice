@@ -1,5 +1,5 @@
 * ============================================================================
-* CircuitForge Pro - Op-Amp Subcircuit Model Library
+* RxSPICE - Op-Amp Subcircuit Model Library
 * 30 op-amp behavioral models (VCVS + resistors)
 * Pins: 1=non-inverting input, 2=inverting input, 3=output
 * ============================================================================

@@ -1,9 +1,9 @@
-"""KiCad Export Module for CircuitForge Pro.
+"""KiCad Export Module for RxSPICE.
 
-Exports CircuitForge schematics and netlists to KiCad-compatible formats,
+Exports RxSPICE schematics and netlists to KiCad-compatible formats,
 including .kicad_sch schematics and KiCad netlist files.
 
-Reference: CircuitForge Pro SRD - PCB Integration Module
+Reference: RxSPICE SRD - PCB Integration Module
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from typing import Any, Optional
 
 
 # ---------------------------------------------------------------------------
-# CircuitForge component prefix -> KiCad library symbol mapping
+# RxSPICE component prefix -> KiCad library symbol mapping
 # ---------------------------------------------------------------------------
 
 KICAD_SYMBOL_MAP: dict[str, str] = {
@@ -75,7 +75,7 @@ class NetlistNet:
 
 
 class KiCadExporter:
-    """Exports CircuitForge circuit data to KiCad-compatible formats.
+    """Exports RxSPICE circuit data to KiCad-compatible formats.
 
     Supports generation of:
     - KiCad netlist XML (.net) for PCB layout
@@ -169,7 +169,7 @@ class KiCadExporter:
 
     @staticmethod
     def map_symbol(prefix: str) -> str:
-        """Map a CircuitForge component prefix to a KiCad library symbol.
+        """Map a RxSPICE component prefix to a KiCad library symbol.
 
         Args:
             prefix: Single-letter component prefix (e.g. "r", "c").
@@ -195,8 +195,8 @@ class KiCadExporter:
 
         # Design section
         lines.append("  <design>")
-        lines.append("    <source>CircuitForge Pro</source>")
-        lines.append("    <tool>CircuitForge Pro PCB Integration</tool>")
+        lines.append("    <source>RxSPICE</source>")
+        lines.append("    <tool>RxSPICE PCB Integration</tool>")
         lines.append("  </design>")
 
         # Components section
@@ -239,7 +239,7 @@ class KiCadExporter:
             String containing the .kicad_sch file content.
         """
         lines: list[str] = []
-        lines.append("(kicad_sch (version 20230121) (generator \"circuitforge_pro\")")
+        lines.append("(kicad_sch (version 20230121) (generator \"rxspice\")")
         lines.append("")
 
         # Paper size

@@ -7,7 +7,7 @@ function createWindow() {
   const mainWindow = new BrowserWindow({
     width: 1400,
     height: 900,
-    title: 'CircuitForge Pro',
+    title: 'RxSPICE',
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,

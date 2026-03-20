@@ -1,7 +1,7 @@
 {
-  "name": "circuitforge-pro-electron",
+  "name": "rxspice-electron",
   "version": "0.1.0",
-  "description": "CircuitForge Pro - Electron desktop shell",
+  "description": "RxSPICE - Electron desktop shell",
   "main": "main.js",
   "private": true,
   "scripts": {

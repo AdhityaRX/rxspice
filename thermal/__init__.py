@@ -1,4 +1,4 @@
-"""Electro-Thermal Co-Simulation Engine for CircuitForge Pro.
+"""Electro-Thermal Co-Simulation Engine for RxSPICE.
 
 Provides thermal RC network modeling, transient thermal simulation,
 and bidirectional SPICE-thermal coupling.

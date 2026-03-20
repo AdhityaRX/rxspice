@@ -1,4 +1,4 @@
-"""CircuitForge Pro — Math Engine Module
+"""RxSPICE — Math Engine Module
 
 Numerical mathematics foundation for SPICE circuit simulation.
 Provides sparse matrix operations, FFT, interpolation, statistics,

@@ -1,5 +1,5 @@
 * ============================================================================
-* CircuitForge Pro - Control Loop (Feedback) Test Circuit
+* RxSPICE - Control Loop (Feedback) Test Circuit
 * ============================================================================
 * Description: Type II compensated feedback loop for voltage regulation
 *   Op-amp based error amplifier with compensation network.

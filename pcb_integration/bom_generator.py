@@ -1,9 +1,9 @@
-"""Bill of Materials (BOM) Generator for CircuitForge Pro.
+"""Bill of Materials (BOM) Generator for RxSPICE.
 
 Generates BOM reports from circuit component data in CSV and JSON formats,
 with support for grouping by value, designator mapping, and package info.
 
-Reference: CircuitForge Pro SRD - PCB Integration Module
+Reference: RxSPICE SRD - PCB Integration Module
 """
 
 from __future__ import annotations

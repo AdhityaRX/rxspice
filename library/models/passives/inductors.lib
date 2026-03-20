@@ -1,5 +1,5 @@
 * ============================================================================
-* CircuitForge Pro - Inductor Model Library
+* RxSPICE - Inductor Model Library
 * 30 inductor models covering 1nH to 100mH
 * ============================================================================
 * Inductor subcircuit models with series resistance (DCR) and
