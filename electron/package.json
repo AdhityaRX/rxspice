@@ -1,0 +1,17 @@
+{
+  "name": "circuitforge-pro-electron",
+  "version": "0.1.0",
+  "description": "CircuitForge Pro - Electron desktop shell",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "NODE_ENV=development electron ."
+  },
+  "dependencies": {
+    "electron": "^31.2.0"
+  },
+  "devDependencies": {
+    "electron-builder": "^24.13.3"
+  }
+}
